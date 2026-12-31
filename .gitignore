@@ -1,0 +1,5 @@
+pay/
+admin/
+*.php
+config*
+.DS_Store
