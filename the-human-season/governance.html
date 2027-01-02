@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who Should Decide? Governance Explorer | The Human Season | Golden Seam</title>
+  <meta name="description" content="Weigh legitimacy, speed, fairness, transparency, accountability, and privacy across five governance models—from human democracy to algorithmic governance—and explore whether AI governance is possible or desirable.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://goldenseamhealing.com/the-human-season/governance.html">
+  <meta property="og:url" content="https://goldenseamhealing.com/the-human-season/governance.html">
+  <meta property="og:site_name" content="Golden Seam">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Who Should Decide? Governance Explorer | The Human Season | Golden Seam">
+  <meta property="og:image" content="https://goldenseamhealing.com/the-human-season/img/purpose-governance.webp">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="author" content="Golden Seam Healing">
+  <link rel="stylesheet" href="purpose.css">
+  <style>
+    .gov-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; margin-top: 22px; }
+    @media (min-width: 920px) { .gov-layout { grid-template-columns: 0.92fr 1.08fr; } }
+
+    .spectrum-wrap {
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px 20px 14px; margin-top: 20px; box-shadow: var(--shadow-sm);
+    }
+    .spectrum-svg { width: 100%; height: auto; display: block; }
+    .spectrum-marker { transition: cx .4s cubic-bezier(.35,.05,.25,1); }
+    .spectrum-pills {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-top: 12px;
+    }
+    .spec-pill {
+      font-family: var(--sans); font-size: 11.5px; text-align: center; padding: 9px 10px;
+      border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--cream);
+      color: var(--muted); cursor: pointer; transition: all .18s ease;
+    }
+    .spec-pill:hover { border-color: var(--gold-soft); color: var(--ivory); }
+    .spec-pill.is-fit { background: var(--gold-tint); border-color: var(--gold-bright); color: var(--ivory); font-weight: 600; }
+
+    .bar-list { display: flex; flex-direction: column; gap: 11px; margin-top: 14px; }
+    .bar-row { font-family: var(--sans); font-size: 13px; }
+    .bar-head { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .bar-track { height: 10px; border-radius: 999px; background: rgba(125,98,54,0.14); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--gold-soft); transition: width .35s ease; }
+    .bar-fill.is-top { background: linear-gradient(90deg, var(--gold), var(--gold-bright)); }
+
+    .tradeoff-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+    @media (min-width: 600px) { .tradeoff-grid { grid-template-columns: 1fr 1fr; } }
+    .trade-box {
+      border-radius: var(--radius-sm); padding: 16px 18px;
+      border: 1px solid var(--line); background: var(--cream);
+    }
+    .trade-box.is-pro { background: var(--sage-tint); border-color: rgba(92,109,80,0.28); }
+    .trade-box.is-con { background: var(--rose-tint); border-color: rgba(142,95,88,0.26); }
+    .trade-box ul { margin: 8px 0 0; padding-left: 18px; font-size: 16px; color: var(--ivory); }
+    .trade-box li { margin-bottom: 5px; }
+
+    .mini-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+    @media (min-width: 560px) { .mini-stats { grid-template-columns: repeat(4, 1fr); } }
+    .mini-stat {
+      background: rgba(246,241,231,0.75); border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 10px; text-align: center; font-family: var(--sans);
+    }
+    .mini-stat-label { display: block; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .mini-stat-val { display: block; font-size: 20px; font-weight: 600; color: var(--ivory); margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="gs-header">
+    <div class="gs-backbar">
+      <div class="gs-backbar-inner">
+        <a href="/">Golden Seam &middot; Main Site</a>
+        <span>A Golden Seam Series</span>
+      </div>
+    </div>
+    <div class="gs-header-inner">
+      <div class="gs-brand-stack">
+        <a class="gs-wordmark" href="/the-human-season/" aria-label="The Human Season: Meaning and Purpose for Women in the Age of AI, a Golden Seam series">
+          <span class="gs-wordmark-main">The Human Season</span>
+          <span class="gs-wordmark-by">a Golden Seam series</span>
+        </a>
+      </div>
+      <nav class="gs-nav" id="gs-nav" aria-label="The Human Season navigation">
+        <a href="/the-human-season/" class="" >The Human Season</a>
+        <a href="/the-human-season/life-path.html" class="" >Life-Path Tree</a>
+        <a href="/the-human-season/scenarios.html" class="" >2027–2045 Scenarios</a>
+        <a href="/the-human-season/governance.html" class="is-active" aria-current="page">Who Decides?</a>
+        <a href="/healing/">Healing &amp; Growth</a>
+        <a href="/workbooks/">Workbooks</a>
+      </nav>
+      <button class="gs-menu-btn" id="gs-menu-btn" type="button" aria-expanded="false" aria-controls="gs-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+    </div>
+  </header>
+
+<main id="main" class="wrap" style="padding-top:28px; padding-bottom:44px;">
+  <div class="hero-split" style="padding:12px 0 18px;">
+    <div>
+      <p class="kicker">Book 04 Companion &middot; Civic &amp; Leadership Explorer</p>
+      <h1>Who Should Decide?</h1>
+      <p class="lead">If intelligent systems can analyze policy and advise our leaders, should they ever rule us? Weigh six civic values to see which form of governance fits your priorities—and what each choice asks you to trade away.</p>
+    </div>
+    <div class="hero-media">
+      <img src="img/purpose-governance.webp" alt="Diverse group of women in warm civic dialogue around a sunlit wooden table" width="900" height="506">
+    </div>
+  </div>
+
+  <!-- Spectrum Visual -->
+  <section class="spectrum-wrap" aria-label="Governance spectrum from human democracy to algorithmic governance">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+      <span class="kicker" style="margin:0;">The Five-Point Governance Spectrum</span>
+      <span class="small-sans">Click any model below to inspect it directly, or adjust your values.</span>
+    </div>
+    <p class="model-label">Illustrative model, not a forecast</p>
+    <svg class="spectrum-svg" viewBox="0 0 800 72" role="img" aria-label="Governance spectrum indicator">
+      <defs>
+        <linearGradient id="specGrad" gradientUnits="userSpaceOnUse" x1="60" y1="36" x2="740" y2="36">
+          <stop offset="0%" stop-color="#5c6d50"/>
+          <stop offset="35%" stop-color="#b08d3e"/>
+          <stop offset="100%" stop-color="#8e5f58"/>
+        </linearGradient>
+      </defs>
+      <line x1="60" y1="36" x2="740" y2="36" stroke="url(#specGrad)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="60" cy="36" r="7" fill="#fbf8f1" stroke="#5c6d50" stroke-width="2.5"/>
+      <circle cx="230" cy="36" r="7" fill="#fbf8f1" stroke="#7d6236" stroke-width="2.5"/>
+      <circle cx="400" cy="36" r="7" fill="#fbf8f1" stroke="#b08d3e" stroke-width="2.5"/>
+      <circle cx="570" cy="36" r="7" fill="#fbf8f1" stroke="#9e6d56" stroke-width="2.5"/>
+      <circle cx="740" cy="36" r="7" fill="#fbf8f1" stroke="#8e5f58" stroke-width="2.5"/>
+      <circle id="spec-halo" class="spectrum-marker" cx="230" cy="36" r="19" fill="rgba(176,141,62,0.22)"/>
+      <circle id="spec-pin" class="spectrum-marker" cx="230" cy="36" r="10" fill="#b08d3e" stroke="#fbf8f1" stroke-width="2.5"/>
+      <text x="60" y="65" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" fill="#57534c">Human-Led</text>
+      <text x="400" y="65" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" fill="#57534c">Shared / Assisted</text>
+      <text x="740" y="65" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" fill="#57534c">Algorithmic</text>
+    </svg>
+    <div class="spectrum-pills" id="spectrum-pills"></div>
+  </section>
+
+  <div class="gov-layout">
+    <!-- Left: 6 Value Sliders -->
+    <section class="panel" aria-label="Weigh your governance values">
+      <p class="kicker">Step 1 &middot; Weigh Your Values</p>
+      <h2 style="font-size:28px; margin-bottom:10px;">What matters most when public decisions are made?</h2>
+      <div class="btn-row" style="margin-bottom:16px;">
+        <button type="button" class="btn btn-ghost btn-sm" data-valpreset="balanced">Balanced Civic</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-valpreset="rights">Rights &amp; Consent First</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-valpreset="speed">Speed &amp; Efficiency</button>
+      </div>
+      <div class="slider-group" id="val-sliders"></div>
+    </section>
+
+    <!-- Right: Best-Fit Governance Model & Trade-offs -->
+    <section class="panel" aria-live="polite" aria-label="Best-fit governance model">
+      <p class="model-label">Illustrative model, not a forecast</p>
+      <span class="badge" id="gov-fit-badge">Best Match for Your Priorities</span>
+      <h2 id="gov-title" style="font-size:34px; margin-top:8px;">Citizens' Assemblies + AI Advisor</h2>
+      <p id="gov-summary" class="muted" style="margin:8px 0 0; font-size:18px;"></p>
+
+      <p class="model-label model-label-spaced">Illustrative model, not a forecast</p>
+      <div class="mini-stats" id="gov-mini-stats" aria-label="Illustrative governance scores"></div>
+
+      <div class="tradeoff-grid">
+        <div class="trade-box is-pro">
+          <p class="kicker" style="color:var(--sage-deep); margin-bottom:0;">Where It Shines</p>
+          <ul id="gov-pros"></ul>
+        </div>
+        <div class="trade-box is-con">
+          <p class="kicker" style="color:var(--rose-deep); margin-bottom:0;">Real Trade-Offs</p>
+          <ul id="gov-cons"></ul>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <p class="kicker">How All Five Models Fit Your Values (Illustrative Weighted Score)</p>
+        <p class="model-label">Illustrative model, not a forecast</p>
+        <div class="bar-list" id="gov-bars"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Balanced Answer: Is AI Governance Possible or Desirable? -->
+  <section class="panel" style="margin-top:28px;">
+    <p class="kicker">A Calm, Balanced Answer</p>
+    <h2>Is AI governance possible—and is it desirable?</h2>
+    <div class="grid-2" style="margin-top:16px;">
+      <div>
+        <h3 style="font-style:italic; margin-bottom:8px;">What is possible today (AI as Advisor)</h3>
+        <p style="margin:0; color:var(--muted);">AI systems can already help public institutions summarize thousands of citizen comments, detect fraud or infrastructure bottlenecks, model climate or budget trade-offs, and translate complex bills into plain language. Used transparently with strict human oversight, AI can make democratic deliberation better informed and more accessible.</p>
+      </div>
+      <div>
+        <h3 style="font-style:italic; margin-bottom:8px;">Questions about AI making the final decisions</h3>
+        <p style="margin:0; color:var(--muted);">Supporters of broader automation point to speed, consistency, and the possibility of reducing some forms of human bias. Critics note that AI can also reproduce bias, collect sensitive data, and make it harder to challenge decisions. Public governance involves weighing different values, and people reasonably disagree about how much authority to delegate. International references, including the <strong>OECD AI Principles</strong> and <strong>UNESCO's Recommendation on the Ethics of AI</strong>, emphasize oversight, accountability, and avenues for recourse.</p>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:22px;">
+      <a class="btn btn-sm" href="/the-human-season/life-path.html">Trace Your Personal Life-Path &rarr;</a>
+      <a class="btn btn-sm btn-ghost" href="/the-human-season/scenarios.html">Explore 2027–2045 Scenarios &rarr;</a>
+      <a class="btn btn-sm btn-ghost" href="/the-human-season/">Back to The Human Season</a>
+    </div>
+  </section>
+
+  <details class="gs-details">
+    <summary>How this governance scoring works (transparent weights &amp; sources)</summary>
+    <div class="details-body">
+      <p>Each of the five governance models carries an illustrative profile (0–100) across the six values you weigh: <em>Legitimacy, Speed, Fairness, Transparency, Accountability,</em> and <em>Privacy</em>. Your best-fit score is the weighted average of each model's profile using your slider settings.</p>
+      <p>The four indicator cards (Efficiency, Legitimacy, Systemic Risk, and Rights Protection) use the companion model developed for The Human Season's Book 04 research (<code>d</code> = algorithmic delegation, <code>t</code> = transparency, <code>o</code> = independent oversight, <code>c</code> = citizen participation):</p>
+      <div class="eq-box">
+Efficiency = clamp(100 * (0.45 + 0.40*d - 0.10*c - 0.05*o + 0.05*t), 0, 100)
+Legitimacy = clamp(100 * (0.25 + 0.35*c + 0.20*t + 0.15*o - 0.20*d*(1-o)), 0, 100)
+Systemic Risk = clamp(100 * (0.10 + 0.45*d*(1-0.7*o) + 0.20*(1-t)*d + 0.10*(1-o)), 0, 100)
+Rights Protection = clamp(100 * (0.35 + 0.25*o + 0.15*t + 0.15*c - 0.30*d*(1-o)), 0, 100)
+      </div>
+      <p style="margin-top:12px;"><strong>Reference frameworks:</strong> <a class="cite" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">EU AI Act (Regulation (EU) 2024/1689, Jun 2024)</a>; <a class="cite" href="https://oecd.ai/en/ai-principles">OECD AI Principles (2019, updated 2024)</a>; <a class="cite" href="https://www.unesco.org/en/articles/recommendation-ethics-artificial-intelligence">UNESCO Recommendation on the Ethics of Artificial Intelligence (Nov 2021)</a>.</p>
+    </div>
+  </details>
+<aside class="gs-optin" aria-label="Workbooks and free guide for women">
+<p class="kicker">For Women Navigating What's Next</p>
+<h3>Begin with a gentler step today.</h3>
+<p>Whether your days center on paid work, raising children, caring for someone you love, or volunteering, your sense of purpose belongs to you.</p>
+<div class="btn-row" style="justify-content:center;">
+<a class="btn btn-sm" href="/workbooks/starting-over/">Starting Over Workbook</a>
+<a class="btn btn-sm btn-sage" href="/workbooks/worthy/">Worthy Workbook</a>
+<a class="btn btn-sm btn-ghost" href="/love-letters/">Free Guide: Love Letters to Yourself</a>
+</div>
+</aside>
+</main>
+
+
+  <footer class="gs-footer">
+    <div class="wrap">
+      <p class="gs-footer-kintsugi">Inspired by <em>kintsugi</em> &mdash; the Japanese art of mending broken pottery with gold. You are not broken; you are being mended more beautifully.</p>
+      <nav class="gs-footer-links" aria-label="Footer links">
+        <a href="/the-human-season/">The Human Season</a>
+        <a href="/the-human-season/life-path.html">Life-Path Tree</a>
+        <a href="/the-human-season/scenarios.html">Scenarios Explorer</a>
+        <a href="/the-human-season/governance.html">Governance Explorer</a>
+        <a href="/healing/">Healing Articles</a>
+        <a href="/workbooks/">Workbooks</a>
+        <a href="/the-meaning-of-golden-seam.html">The Meaning of Golden Seam</a>
+        <a href="/samples.html">Free Samples</a>
+      </nav>
+      <p class="gs-footer-note">Created by Golden Seam Healing. Published by Golden Seam. All interactive tools and scenario models on this page are for reflection and educational exploration; they are illustrative, not forecasts or professional, legal, financial, or medical advice.</p>
+    </div>
+  </footer>
+<script src="purpose-common.js"></script>
+<script>
+(function () {
+  const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+
+  const VALUES = [
+    { key: "legitimacy",     label: "Legitimacy (consent & public voice)",     val: 85 },
+    { key: "speed",          label: "Speed & operational efficiency",          val: 50 },
+    { key: "fairness",       label: "Fairness & equal treatment",              val: 80 },
+    { key: "transparency",   label: "Transparency (inspectable reasoning)",    val: 80 },
+    { key: "accountability", label: "Accountability (human responsibility)",   val: 85 },
+    { key: "privacy",        label: "Privacy & personal dignity",              val: 75 }
+  ];
+
+  // Profiles aligned with Book 04 research & GOV_FORMS [delegation, transparency, oversight, citizen]
+  const MODELS = [
+    {
+      id: "democracy",
+      name: "Human Democracy",
+      x: 60,
+      v: [10, 60, 60, 70],
+      profile: { legitimacy: 88, speed: 38, fairness: 68, transparency: 72, accountability: 86, privacy: 82 },
+      summary: "Elected representatives, courts, and citizens hold decision power; digital tools stay strictly administrative.",
+      pros: ["Clear moral accountability to the public and independent courts", "Strong protection for personal privacy and civil liberties", "High public consent when institutions stay responsive"],
+      cons: ["Slower to respond to fast-moving technical crises", "Vulnerable to disagreement among decision-makers and short-term priorities", "Struggles to process massive, complex datasets quickly"]
+    },
+    {
+      id: "assemblies",
+      name: "Citizens' Assemblies + AI Advisor",
+      x: 230,
+      v: [30, 80, 70, 90],
+      profile: { legitimacy: 94, speed: 56, fairness: 86, transparency: 88, accountability: 88, privacy: 80 },
+      summary: "Everyday citizens and elected leaders deliberate together, using open, auditable AI strictly to summarize evidence and model trade-offs.",
+      pros: ["Pairs genuine human consent with better-informed evidence", "High transparency and independent oversight keep power checked", "Makes room for the voices of women like us and our communities in public policy"],
+      cons: ["Takes real civic investment and facilitation to run well", "Slower than top-down executive or automated action", "Requires strict safeguards so AI summaries never quietly steer debate"]
+    },
+    {
+      id: "technocracy",
+      name: "AI-Assisted Technocracy",
+      x: 400,
+      v: [55, 45, 50, 25],
+      profile: { legitimacy: 48, speed: 78, fairness: 62, transparency: 50, accountability: 54, privacy: 55 },
+      summary: "Domain experts and regulatory agencies pair closely with AI models to set policy, with limited day-to-day citizen participation.",
+      pros: ["Faster, technically coherent execution on complex systems", "Reduces the influence of short-term pressures on technical standards", "Can spot systemic risks early when experts stay independent"],
+      cons: ["Lower public participation—some people may feel excluded from decisions", "Opaque expert models erode public trust during disagreements", "Everyday families\' values can be overlooked"]
+    },
+    {
+      id: "oversight",
+      name: "Algorithmic Governance with Oversight",
+      x: 570,
+      v: [75, 50, 60, 30],
+      profile: { legitimacy: 42, speed: 88, fairness: 64, transparency: 52, accountability: 50, privacy: 42 },
+      summary: "AI systems make routine operational and allocation decisions automatically, while human auditors review appeals and set boundaries.",
+      pros: ["Very high speed and consistency for large-scale public logistics", "Auditors can catch formal errors if given real authority", "Reduces administrative backlogs in routine services"],
+      cons: ["Rubber-stamp risk: human reviewers often defer to machine scores", "Heavy data collection creates meaningful privacy tension", "Citizens may struggle to contest automated decisions in practice"]
+    },
+    {
+      id: "full_ai",
+      name: "Full Algorithmic Governance",
+      x: 740,
+      v: [95, 20, 10, 10],
+      profile: { legitimacy: 16, speed: 96, fairness: 38, transparency: 20, accountability: 14, privacy: 18 },
+      summary: "Autonomous AI systems optimize public rules and resource allocation directly with minimal human intervention.",
+      pros: ["Instantaneous, 24/7 optimization of measurable metrics", "No human fatigue or scheduling bottlenecks"],
+      cons: ["Eliminates democratic consent and human moral responsibility", "Severe systemic risk if goals are mis-specified or biased", "Deep erosion of privacy, dignity, and the right to human appeal"]
+    }
+  ];
+
+  const weights = {};
+  VALUES.forEach((v) => { weights[v.key] = v.val; });
+  let manualInspectId = null;
+
+  function govIndicators([d0, t0, o0, c0]) {
+    const d = d0 / 100, t = t0 / 100, o = o0 / 100, c = c0 / 100;
+    return {
+      eff: Math.round(clamp(100 * (0.45 + 0.40 * d - 0.10 * c - 0.05 * o + 0.05 * t), 0, 100)),
+      legit: Math.round(clamp(100 * (0.25 + 0.35 * c + 0.20 * t + 0.15 * o - 0.20 * d * (1 - o)), 0, 100)),
+      risk: Math.round(clamp(100 * (0.10 + 0.45 * d * (1 - 0.7 * o) + 0.20 * (1 - t) * d + 0.10 * (1 - o)), 0, 100)),
+      rights: Math.round(clamp(100 * (0.35 + 0.25 * o + 0.15 * t + 0.15 * c - 0.30 * d * (1 - o)), 0, 100))
+    };
+  }
+
+  function scoreModel(m) {
+    let num = 0, den = 0;
+    for (const v of VALUES) {
+      const w = weights[v.key];
+      num += w * m.profile[v.key];
+      den += w;
+    }
+    return den > 0 ? Math.round(num / den) : 50;
+  }
+
+  function buildSliders() {
+    const host = document.getElementById("val-sliders");
+    host.innerHTML = VALUES.map((v) =>
+      '<div class="slider-item">' +
+        '<label class="slider-head" for="gv-' + v.key + '">' +
+          '<span>' + v.label + '</span>' +
+          '<span class="slider-val" id="gval-' + v.key + '">' + weights[v.key] + '</span>' +
+        '</label>' +
+        '<input type="range" id="gv-' + v.key + '" min="0" max="100" step="1" value="' + weights[v.key] + '">' +
+        '<div class="slider-hint"><span>Lower priority</span><span>Essential</span></div>' +
+      '</div>'
+    ).join("");
+    VALUES.forEach((v) => {
+      document.getElementById("gv-" + v.key).addEventListener("input", (e) => {
+        weights[v.key] = Number(e.target.value);
+        manualInspectId = null;
+        render();
+      });
+    });
+  }
+
+  function render() {
+    VALUES.forEach((v) => {
+      document.getElementById("gv-" + v.key).value = String(weights[v.key]);
+      document.getElementById("gval-" + v.key).textContent = String(weights[v.key]);
+    });
+
+    const scored = MODELS.map((m) => ({ ...m, fit: scoreModel(m) }));
+    const best = scored.reduce((a, b) => (b.fit > a.fit ? b : a), scored[0]);
+    const shown = manualInspectId ? scored.find((m) => m.id === manualInspectId) || best : best;
+
+    // Spectrum marker
+    document.getElementById("spec-pin").setAttribute("cx", String(shown.x));
+    document.getElementById("spec-halo").setAttribute("cx", String(shown.x));
+
+    // Spectrum pills
+    const pillsHost = document.getElementById("spectrum-pills");
+    pillsHost.innerHTML = scored.map((m) =>
+      '<button type="button" class="spec-pill ' + (m.id === shown.id ? 'is-fit' : '') + '" data-inspect="' + m.id + '">' +
+        m.name + ' (' + m.fit + ')' +
+      '</button>'
+    ).join("");
+    pillsHost.querySelectorAll(".spec-pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        manualInspectId = b.getAttribute("data-inspect");
+        render();
+      });
+    });
+
+    // Main readout
+    document.getElementById("gov-fit-badge").textContent =
+      shown.id === best.id ? "Best Match for Your Priorities · Fit " + shown.fit + "/100" : "Inspecting Model · Fit " + shown.fit + "/100 (Best match: " + best.name + ")";
+    document.getElementById("gov-title").textContent = shown.name;
+    document.getElementById("gov-summary").textContent = shown.summary;
+
+    const ind = govIndicators(shown.v);
+    document.getElementById("gov-mini-stats").innerHTML = [
+      ["Efficiency", ind.eff],
+      ["Legitimacy", ind.legit],
+      ["Rights Protection", ind.rights],
+      ["Systemic Risk", ind.risk]
+    ].map(([lbl, val]) =>
+      '<div class="mini-stat"><span class="mini-stat-label">' + lbl + '</span><span class="mini-stat-val">' + val + '</span></div>'
+    ).join("");
+
+    document.getElementById("gov-pros").innerHTML = shown.pros.map((p) => "<li>" + p + "</li>").join("");
+    document.getElementById("gov-cons").innerHTML = shown.cons.map((c) => "<li>" + c + "</li>").join("");
+
+    document.getElementById("gov-bars").innerHTML = scored.map((m) =>
+      '<div class="bar-row">' +
+        '<div class="bar-head"><span>' + m.name + (m.id === best.id ? ' ★' : '') + '</span><strong>' + m.fit + ' / 100</strong></div>' +
+        '<div class="bar-track"><div class="bar-fill ' + (m.id === best.id ? 'is-top' : '') + '" style="width:' + m.fit + '%"></div></div>' +
+      '</div>'
+    ).join("");
+  }
+
+  document.querySelectorAll("[data-valpreset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = btn.getAttribute("data-valpreset");
+      manualInspectId = null;
+      if (p === "balanced") Object.assign(weights, { legitimacy: 85, speed: 55, fairness: 80, transparency: 80, accountability: 85, privacy: 75 });
+      if (p === "rights")   Object.assign(weights, { legitimacy: 95, speed: 20, fairness: 90, transparency: 90, accountability: 95, privacy: 95 });
+      if (p === "speed")    Object.assign(weights, { legitimacy: 5, speed: 100, fairness: 15, transparency: 5, accountability: 5, privacy: 5 });
+      render();
+    });
+  });
+
+  buildSliders();
+  render();
+})();
+</script>
+</body>
+</html>

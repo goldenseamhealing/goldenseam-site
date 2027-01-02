@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Will Your Life Look Like in the AI Era? Interactive Path Tree | The Human Season | Golden Seam</title>
+  <meta name="description" content="Trace your personal or leadership path through six branching questions on work, values, relationships, and change. Discover your AI-era archetype, concrete next steps, and a shareable golden-seam card.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://goldenseamhealing.com/the-human-season/life-path.html">
+  <meta property="og:url" content="https://goldenseamhealing.com/the-human-season/life-path.html">
+  <meta property="og:site_name" content="Golden Seam">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What Will Your Life Look Like in the AI Era? Interactive Path Tree | The Human Season | Golden Seam">
+  <meta property="og:description" content="An animated, gamified choice-and-outcome tree for women and leaders navigating meaning in the coming AI era.">
+  <meta property="og:image" content="https://goldenseamhealing.com/the-human-season/img/purpose-lifepath.webp">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="author" content="Golden Seam Healing">
+  <link rel="stylesheet" href="purpose.css">
+  <style>
+    .tree-shell { max-width: 880px; margin: 0 auto; padding: 28px 0 48px; }
+    .tree-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      margin-bottom: 18px;
+    }
+    .seam-map-card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 16px 20px 12px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+    }
+    .seam-map-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-family: var(--sans); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 8px;
+    }
+    .seam-svg { width: 100%; height: 74px; display: block; overflow: visible; }
+    .seam-line-bg { stroke: rgba(125,98,54,0.18); stroke-width: 2.5; fill: none; stroke-dasharray: 4 5; }
+    .seam-line-gold {
+      stroke: url(#goldSeamGrad); stroke-width: 3.4; fill: none; stroke-linecap: round;
+      transition: stroke-dashoffset .65s cubic-bezier(.35,.05,.25,1);
+    }
+    .seam-node { transition: all .3s ease; }
+    .seam-node-label {
+      font-family: var(--sans); font-size: 10.5px; fill: var(--soft); text-anchor: middle;
+    }
+    .seam-node-label.is-done { fill: var(--gold); font-weight: 600; }
+
+    .q-stage {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+      padding: 28px 22px; box-shadow: var(--shadow-md); position: relative; overflow: hidden;
+    }
+    @media (min-width: 680px) { .q-stage { padding: 36px 40px; } }
+    .q-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .q-title { font-size: clamp(26px, 3.8vw, 36px); font-style: italic; line-height: 1.18; margin-bottom: 8px; }
+    .q-sub { color: var(--muted); font-size: 17.5px; margin: 0 0 22px; }
+
+    .choices-grid { display: grid; grid-template-columns: 1fr; gap: 13px; }
+    @media (min-width: 660px) { .choices-grid { grid-template-columns: repeat(2, 1fr); } }
+    .choice-btn {
+      text-align: left; background: rgba(246, 241, 231, 0.72);
+      border: 1.5px solid var(--line); border-radius: 13px; padding: 18px 18px;
+      cursor: pointer; display: flex; gap: 14px; align-items: flex-start;
+      transition: transform .18s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .choice-btn:hover {
+      transform: translateY(-2px); border-color: var(--gold-bright);
+      background: var(--panel); box-shadow: var(--shadow-gold);
+    }
+    .choice-icon {
+      flex: 0 0 40px; height: 40px; border-radius: 50%;
+      background: var(--gold-tint); color: var(--gold);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .choice-icon svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+    .choice-label { display: block; font-family: var(--serif); font-size: 21px; font-weight: 600; color: var(--ivory); line-height: 1.2; }
+    .choice-desc { display: block; font-family: var(--sans); font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+    .stage-nav {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 22px;
+      padding-top: 16px; border-top: 1px solid rgba(125,98,54,0.14);
+    }
+
+    /* Result screen */
+    .result-hero-card {
+      background: linear-gradient(145deg, #fbf8f1 0%, #f4ead8 100%);
+      border: 1.5px solid var(--gold-soft); border-radius: 18px;
+      padding: 30px 24px; box-shadow: var(--shadow-gold); position: relative; overflow: hidden;
+    }
+    @media (min-width: 680px) { .result-hero-card { padding: 38px 40px; } }
+    .result-emblem svg { width: 28px; height: 28px; stroke: var(--gold); fill: none; stroke-width: 1.7; }
+    .result-emblem {
+      width: 62px; height: 62px; border-radius: 50%;
+      background: var(--panel); border: 1.5px solid var(--gold-soft);
+      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(176,141,62,0.16);
+    }
+    .result-quote {
+      font-style: italic; font-size: 21px; color: var(--gold);
+      border-left: 3px solid var(--gold-soft); padding-left: 16px; margin: 16px 0;
+    }
+    .trail-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 4px; }
+    .trail-pill {
+      font-family: var(--sans); font-size: 11.5px; padding: 5px 11px; border-radius: 999px;
+      background: rgba(251,248,241,0.85); border: 1px solid var(--line); color: var(--muted);
+    }
+    .steps-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
+    .steps-list li {
+      display: flex; gap: 13px; align-items: flex-start;
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px;
+    }
+    .step-num {
+      flex: 0 0 28px; height: 28px; border-radius: 50%;
+      background: var(--gold); color: var(--ink); font-family: var(--sans); font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+    .book-callout {
+      margin-top: 22px; background: var(--sage-tint); border: 1px solid rgba(92,109,80,0.28);
+      border-radius: var(--radius); padding: 20px 22px;
+    }
+    .share-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 22px;
+    }
+    .copy-feedback { font-family: var(--sans); font-size: 12.5px; color: var(--sage-deep); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="gs-header">
+    <div class="gs-backbar">
+      <div class="gs-backbar-inner">
+        <a href="/">Golden Seam &middot; Main Site</a>
+        <span>A Golden Seam Series</span>
+      </div>
+    </div>
+    <div class="gs-header-inner">
+      <div class="gs-brand-stack">
+        <a class="gs-wordmark" href="/the-human-season/" aria-label="The Human Season: Meaning and Purpose for Women in the Age of AI, a Golden Seam series">
+          <span class="gs-wordmark-main">The Human Season</span>
+          <span class="gs-wordmark-by">a Golden Seam series</span>
+        </a>
+      </div>
+      <nav class="gs-nav" id="gs-nav" aria-label="The Human Season navigation">
+        <a href="/the-human-season/" class="" >The Human Season</a>
+        <a href="/the-human-season/life-path.html" class="is-active" aria-current="page">Life-Path Tree</a>
+        <a href="/the-human-season/scenarios.html" class="" >2027–2045 Scenarios</a>
+        <a href="/the-human-season/governance.html" class="" >Who Decides?</a>
+        <a href="/healing/">Healing &amp; Growth</a>
+        <a href="/workbooks/">Workbooks</a>
+      </nav>
+      <button class="gs-menu-btn" id="gs-menu-btn" type="button" aria-expanded="false" aria-controls="gs-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+    </div>
+  </header>
+
+<main id="main" class="wrap">
+  <div class="tree-shell">
+    <div class="tree-top">
+      <div>
+        <p class="kicker">Interactive Choice &amp; Outcome Tree</p>
+        <h1 style="font-size:clamp(30px,4.5vw,44px);">What Will Your Life Look Like in the AI Era?</h1>
+        <p class="small-sans" style="margin:10px 0 0;max-width:560px;">For women like us—whether you work for pay, raise children, care for loved ones, volunteer, or combine these. Think about every part of your week, paid or unpaid.</p>
+      </div>
+      <div class="mode-toggle-wrap" role="group" aria-label="Choose your perspective">
+        <button type="button" class="mode-btn is-active" id="mode-personal" aria-pressed="true">For Me</button>
+        <button type="button" class="mode-btn" id="mode-leader" aria-pressed="false">For My Team or Organization</button>
+      </div>
+    </div>
+
+    <div class="seam-map-card" aria-live="polite">
+      <div class="seam-map-head">
+        <span id="progress-label">Step 1 of 6 &middot; Work &amp; Daily Rhythm</span>
+        <span id="mode-indicator">Personal Lens</span>
+      </div>
+      <svg class="seam-svg" viewBox="0 0 760 74" aria-label="Golden seam progress path">
+        <defs>
+          <linearGradient id="goldSeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#c9a86a"/>
+            <stop offset="50%" stop-color="#b08d3e"/>
+            <stop offset="100%" stop-color="#7d6236"/>
+          </linearGradient>
+        </defs>
+        <path class="seam-line-bg" d="M 48 34 Q 112 18, 176 34 T 304 34 T 432 34 T 560 34 T 688 34"/>
+        <path id="seam-gold-path" class="seam-line-gold" d="M 48 34 Q 112 18, 176 34 T 304 34 T 432 34 T 560 34 T 688 34" stroke-dasharray="680" stroke-dashoffset="680"/>
+        <g id="seam-nodes"></g>
+      </svg>
+    </div>
+
+    <section id="question-stage" class="q-stage fade-in" aria-live="polite"></section>
+
+    <section id="result-stage" class="hidden fade-in" aria-live="polite"></section>
+  </div>
+</main>
+
+
+  <footer class="gs-footer">
+    <div class="wrap">
+      <p class="gs-footer-kintsugi">Inspired by <em>kintsugi</em> &mdash; the Japanese art of mending broken pottery with gold. You are not broken; you are being mended more beautifully.</p>
+      <nav class="gs-footer-links" aria-label="Footer links">
+        <a href="/the-human-season/">The Human Season</a>
+        <a href="/the-human-season/life-path.html">Life-Path Tree</a>
+        <a href="/the-human-season/scenarios.html">Scenarios Explorer</a>
+        <a href="/the-human-season/governance.html">Governance Explorer</a>
+        <a href="/healing/">Healing Articles</a>
+        <a href="/workbooks/">Workbooks</a>
+        <a href="/the-meaning-of-golden-seam.html">The Meaning of Golden Seam</a>
+        <a href="/samples.html">Free Samples</a>
+      </nav>
+      <p class="gs-footer-note">Created by Golden Seam Healing. Published by Golden Seam. All interactive tools and scenario models on this page are for reflection and educational exploration; they are illustrative, not forecasts or professional, legal, financial, or medical advice.</p>
+    </div>
+  </footer>
+<script src="purpose-common.js"></script>
+<script>
+(function () {
+  // Deterministic branching + weighted path tree:
+  // 6 stages (including a branching Q4 tailored to Q1–Q3), leading to 8 distinct rich archetypes.
+  // Every single combination of choices deterministically reaches one of the 8 archetypes.
+
+  let mode = "personal"; // "personal" | "leader"
+  let history = []; // array of { qId, choiceIndex, shortLabel, tags }
+
+  const ICONS = {
+    compass: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="15 9 13 13 9 15 11 11 15 9"/></svg>',
+    spark: '<svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>',
+    heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-9-8.5C1.4 8.3 3.4 5 6.8 5c2 0 3.6 1.1 5.2 2.9C13.6 6.1 15.2 5 17.2 5c3.4 0 5.4 3.3 3.8 6.5C19 15.4 12 20 12 20z"/></svg>',
+    scales: '<svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M6 7l-3 6h6l-3-6zM18 7l-3 6h6l-3-6z"/></svg>',
+    leaf: '<svg viewBox="0 0 24 24"><path d="M20 4C11 4 5 9 5 18c0 1 .2 2 .5 2C14.5 20 20 14 20 4z"/><path d="M5 19l8-8"/></svg>',
+    brush: '<svg viewBox="0 0 24 24"><path d="M18 4l2 2-9 9-3 1 1-3 9-9z"/><path d="M5 19c1.5 0 3-.8 3-2.5 0-1.1-.9-2-2-2s-2 .9-2 2c0 1.4-1 2.5-1 2.5h2z"/></svg>',
+    bridge: '<svg viewBox="0 0 24 24"><path d="M3 16h18M5 16c0-4 3-7 7-7s7 3 7 7M9 16v-5M15 16v-5"/></svg>',
+    sun: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>'
+  };
+
+  const QUESTIONS = {
+    q1: {
+      step: 1, topic: "Work & Rhythm",
+      personal: {
+        title: "When AI takes over routine tasks in your week, what feels most alive to you?",
+        sub: "Think of paid work, parenting, caregiving, or volunteering. Imagine five hours quietly returned to your calendar. What pulls at your attention first?"
+      },
+      leader: {
+        title: "As AI reshapes daily tasks, what is the biggest opening for your team, community group, or organization?",
+        sub: "Picture routine reporting and coordination shrinking. Where should human energy move first?"
+      },
+      choices: [
+        { icon: "compass", label: "Designing a steadier rhythm for my days", desc: "Using AI as a quiet assistant for job tasks, household schedules, or volunteer organizing, so I have room for what I choose.", short: "Self-directed craft", tags: { architect: 2, navigator: 1 } },
+        { icon: "heart", label: "More unhurried time for care, family, and real presence", desc: "Choosing how I care for and connect with the people I love—relationships no machine can replace.", short: "Care & presence", tags: { table: 2, contemplative: 1 } },
+        { icon: "brush", label: "Making, writing, teaching, or creating by hand", desc: "Pouring energy into work that matters precisely because a human lived it.", short: "Human craft", tags: { maker: 2, reinventor: 1 } },
+        { icon: "bridge", label: "Helping people around me adapt without being left behind", desc: "Making change easier for coworkers, family members, fellow volunteers, or neighbors.", short: "Building bridges", tags: { bridge: 2, civic: 1 } }
+      ]
+    },
+    q2: {
+      step: 2, topic: "Human Strengths",
+      personal: {
+        title: "Which human strength do people already come to you for?",
+        sub: "Think of the moments someone says, 'I'm so glad I talked to you.'"
+      },
+      leader: {
+        title: "Which human capability is hardest—and most valuable—to protect in your organization?",
+        sub: "What makes people trust your team even when tools automate the mechanics?"
+      },
+      choices: [
+        { icon: "scales", label: "Clear judgment and fair principles", desc: "Spotting what is right, weighing trade-offs, and asking who gets a voice.", short: "Fair judgment", tags: { civic: 2, architect: 1 } },
+        { icon: "heart", label: "Warm listening and holding people together", desc: "Noticing who feels unseen and creating spaces where people belong.", short: "Warm belonging", tags: { table: 2, bridge: 1 } },
+        { icon: "leaf", label: "Calm perspective when everyone else is rushing", desc: "Slowing the room down and remembering what truly lasts.", short: "Grounded calm", tags: { contemplative: 2, reinventor: 1 } },
+        { icon: "spark", label: "Curiosity, fresh ideas, and turning a blank page", desc: "Imagining new possibilities and experimenting before the map is finished.", short: "Creative curiosity", tags: { maker: 2, navigator: 1 } }
+      ]
+    },
+    q3: {
+      step: 3, topic: "Appetite for Change",
+      personal: {
+        title: "How do you honestly feel when you hear how fast AI is moving?",
+        sub: "There is no right answer here—honesty is where clarity begins."
+      },
+      leader: {
+        title: "How is your team or community currently reacting to the pace of AI?",
+        sub: "Choosing the real starting mood prevents brittle plans."
+      },
+      choices: [
+        { icon: "sun", label: "Curious and ready to experiment thoughtfully", desc: "I want to test tools on my own terms while keeping my values intact.", short: "Thoughtful explorer", tags: { navigator: 2, architect: 1 }, branch: "q4_build" },
+        { icon: "bridge", label: "Hopeful, but watchful about fairness and trust", desc: "I see the upside, yet I want guardrails so people are not quietly squeezed out.", short: "Watchful builder", tags: { civic: 2, bridge: 1 }, branch: "q4_steward" },
+        { icon: "leaf", label: "Weary of speed—craving deeper roots and simplicity", desc: "I want less noise and a life anchored in wisdom, rest, and real seasons.", short: "Seeking roots", tags: { contemplative: 2, table: 1 }, branch: "q4_steward" },
+        { icon: "brush", label: "Ready for a clean reinvention of my next chapter", desc: "If the old rules are shifting anyway, I want to choose what I build next.", short: "Fresh chapter", tags: { reinventor: 2, maker: 1 }, branch: "q4_build" }
+      ]
+    },
+    // Branching Q4a (for builders/explorers)
+    q4_build: {
+      step: 4, topic: "Shaping Your Direction",
+      personal: {
+        title: "If you redesigned your next two years with intention, which anchor comes first?",
+        sub: "Because you lean toward building and experimenting, your anchor decides what you say no to."
+      },
+      leader: {
+        title: "As you guide your organization forward, which priority must come first?",
+        sub: "Innovation only lasts when people see what it is protecting."
+      },
+      choices: [
+        { icon: "compass", label: "A sustainable way to contribute, paid or unpaid", desc: "Bringing my experience and smart tools together at work, at home, or in my community.", short: "Sustainable contribution", tags: { architect: 2, navigator: 1 } },
+        { icon: "brush", label: "A body of original human work I am proud to sign", desc: "Art, writing, teaching, family stories, or craft that carries a real human fingerprint.", short: "Original work", tags: { maker: 2 } },
+        { icon: "spark", label: "A 30-day reset to let go of old roles and test new ones", desc: "Auditing what drains me and running small, low-risk experiments.", short: "Intentional reset", tags: { reinventor: 2 } },
+        { icon: "bridge", label: "Mentoring others so we cross this threshold together", desc: "Turning what I learn into workshops, family or volunteer guides, or team playbooks.", short: "Shared transition", tags: { bridge: 2 } }
+      ]
+    },
+    // Branching Q4b (for stewards/root-seekers)
+    q4_steward: {
+      step: 4, topic: "Protecting What Matters",
+      personal: {
+        title: "What feels most urgent to protect in a world of intelligent machines?",
+        sub: "Because you value depth, care, or fairness, your compass points to what must not be lost."
+      },
+      leader: {
+        title: "Which human safeguard does your organization or community need most right now?",
+        sub: "Strong institutions are remembered for what they refuse to automate."
+      },
+      choices: [
+        { icon: "heart", label: "Real tables, real neighbors, and human care", desc: "Keeping room for the warmth, friendship, and care I freely choose to give and receive.", short: "Human table", tags: { table: 2 } },
+        { icon: "scales", label: "Democratic voice, transparency, and human accountability", desc: "Keeping real people responsible for decisions that affect lives and livelihoods.", short: "Human accountability", tags: { civic: 2 } },
+        { icon: "leaf", label: "Unplugged rhythms of rest, contemplation, and inner peace", desc: "Drawing a bright boundary around Sabbath, attention, and stillness.", short: "Sacred rhythm", tags: { contemplative: 2 } },
+        { icon: "bridge", label: "Dignified support when people's roles change", desc: "Making sure employees, caregivers, mothers, and volunteers can learn new skills with generous, respectful support.", short: "Dignified transition", tags: { bridge: 2 } }
+      ]
+    },
+    q5: {
+      step: 5, topic: "Community & Belonging",
+      personal: {
+        title: "Who do you most want walking beside you in this season?",
+        sub: "Purpose rarely grows in isolation; it takes root in good company."
+      },
+      leader: {
+        title: "How should people participate in shaping AI policies in your organization?",
+        sub: "Trust grows when people are co-authors, not bystanders."
+      },
+      choices: [
+        { icon: "heart", label: "A small circle of friends, family, and neighbors", desc: "Choosing time together through shared meals, honest check-ins, and mutual care close to home.", short: "Close circle", tags: { table: 2, contemplative: 1 } },
+        { icon: "scales", label: "A civic group, board, or book club debating big choices", desc: "Thoughtful dialogue where women like us help shape public standards.", short: "Civic circle", tags: { civic: 2, bridge: 1 } },
+        { icon: "brush", label: "Fellow makers, learners, and curious builders", desc: "Swapping drafts, ideas, and honest encouragement as we create.", short: "Makers & learners", tags: { maker: 2, architect: 1 } },
+        { icon: "sun", label: "A structured guide or peer group for gentle accountability", desc: "Step-by-step reflection that turns big questions into weekly action.", short: "Guided reset", tags: { reinventor: 2, navigator: 1 } }
+      ]
+    },
+    q6: {
+      step: 6, topic: "Your Next Golden Seam",
+      personal: {
+        title: "Five years from now, what would make you whisper, 'I lived the life I wanted'?",
+        sub: "Choose the sentence that feels most like home."
+      },
+      leader: {
+        title: "Five years from now, what would make your team proud of how you led through this era?",
+        sub: "Choose the legacy you want written into your culture."
+      },
+      choices: [
+        { icon: "compass", label: "I stayed the author of my own work, time, and choices.", desc: "Technology served my calling—never the other way around.", short: "Author of my time", tags: { architect: 2, navigator: 2 } },
+        { icon: "heart", label: "My home and community felt warmer, less lonely, and deeply human.", desc: "I chose the connections that nourished me, and I received care as well as giving it.", short: "Warmer community", tags: { table: 2, bridge: 1 } },
+        { icon: "scales", label: "I helped keep human dignity and fairness at the center of decisions.", desc: "We chose wisdom and accountability over blind speed.", short: "Dignity & fairness", tags: { civic: 2, bridge: 1 } },
+        { icon: "leaf", label: "I created meaningful things and lived with unhurried peace.", desc: "I knew what was mine to keep, what to release, and what to mend with gold.", short: "Unhurried creation", tags: { contemplative: 2, maker: 1, reinventor: 1 } }
+      ]
+    }
+  };
+
+  const ARCHETYPES = {
+    architect: {
+      name: "The Quiet Architect",
+      badge: "Autonomy & Intentional Craft",
+      icon: "compass",
+      quote: "You do not need to race the machine; you are here to design a life that technology quietly serves.",
+      personalInsight: "You thrive when your days have clarity, autonomy, and deliberate structure. Rather than letting AI tools scatter your attention, your strongest path is to let automation handle repetitive friction while you choose how to spend your time—at work, at home, or in your community—in ways that protect your energy and freedom.",
+      leaderInsight: "As a leader, your strength is architectural clarity: defining exactly where AI accelerates routine operations and where human judgment remains non-negotiable. Teams trust you because you turn vague hype into calm, workable workflows.",
+      personalSteps: [
+        "Review one typical week, including paid work, household tasks, caregiving, and volunteering: list three repetitive tasks you would gladly delegate to software, and choose what to do with those reclaimed hours.",
+        "Write a one-page 'Personal AI Boundary'—what tools you welcome, and what creative or relational moments stay 100% human.",
+        "Invest 30 minutes a week building one durable skill anchored in judgment, creativity, or the trust you build with others."
+      ],
+      leaderSteps: [
+        "Map your team's tasks into three clear buckets: Automate, AI-Assisted, and Human-Only—and review that map openly with staff.",
+        "Reinvest time saved by AI into deeper client relationships, mentoring, and sustainable workloads rather than endless speed.",
+        "Create a simple, plain-English AI use charter so every team member knows where human sign-off is required."
+      ],
+      book: "Book 01: Who Am I When Work Changes? — A Gentle Guide for Women When Work, Roles, and Purpose Change",
+      article: { label: "Finding Yourself When Life Changes", href: "../healing/finding-yourself-when-life-changes.html" },
+      workbook: { label: "Workbook: Starting Over", href: "../workbooks/starting-over/" }
+    },
+    bridge: {
+      name: "The Bridge Builder",
+      badge: "Translation & Shared Transition",
+      icon: "bridge",
+      quote: "Progress only becomes wisdom when we bring the people we care about across the bridge with us.",
+      personalInsight: "You naturally notice both the promise of new tools and the very real anxiety people feel when work or daily roles shift. Your purpose in the AI era shines in translation—helping friends, colleagues, fellow volunteers, caregivers, or communities learn gently, adapt with dignity, and stay connected across change.",
+      leaderInsight: "Your leadership superpower is human-centered change management. You recognize that reskilling is not merely technical—it is emotional and cultural. You build bridges so experienced people feel valued as roles evolve.",
+      personalSteps: [
+        "Host one low-pressure coffee or study hour where friends or colleagues share honest questions about AI—no jargon allowed.",
+        "Document one practical workflow you have learned and share it generously with someone who feels overwhelmed.",
+        "Explore the 2027–2045 Scenarios Explorer to see how reskilling and community cohesion shift long-term outcomes."
+      ],
+      leaderSteps: [
+        "Pair technical onboarding with protected learning hours—never ask people to reskill only on nights and weekends.",
+        "Appoint peer 'bridge champions' across departments who listen for friction and share practical wins.",
+        "Measure transition success by employee confidence and retention, not solely by short-term cost savings."
+      ],
+      book: "Book 02: Four Roads Ahead — Scenarios for Work, Society, and the Human Spirit in the Age of AI",
+      article: { label: "Why Do I Feel Stuck?", href: "../healing/why-do-i-feel-stuck.html" },
+      workbook: { label: "Workbook: Awakening", href: "../workbooks/awakening/" }
+    },
+    table: {
+      name: "The Table Keeper",
+      badge: "Care, Belonging & Human Presence",
+      icon: "heart",
+      quote: "In a world full of synthetic voices, an unhurried table with real people becomes priceless.",
+      personalInsight: "You already know what matters most: as life grows more automated, human warmth and belonging become even more essential. Your path centers on tending real relationships and choosing how you offer care, hospitality, and community space where people are truly known. Care and connection are gifts you can choose to give, share with others, or receive when you need support yourself.",
+      leaderInsight: "You protect the relational heartbeat of your organization. When workplaces digitize every interaction, you champion in-person connection, psychological safety, and care-conscious policies that keep people loyal and whole.",
+      personalSteps: [
+        "Claim one recurring, phone-free gathering—a weekly dinner, walk, or tea circle—and guard it on your calendar.",
+        "Name the care you offer as a parent, caregiver, or volunteer as meaningful work, then choose one part you want to keep offering and one part you would like to share.",
+        "Reach out to one person in your circle this week with a real voice call or handwritten note."
+      ],
+      leaderSteps: [
+        "Audit where automation has accidentally removed human warmth from customer or employee touchpoints, and restore it.",
+        "Build visible recognition for mentoring, onboarding, and care work inside team reviews.",
+        "Create regular, agenda-light spaces where colleagues connect as whole people, not just task queues."
+      ],
+      book: "Book 03: The Table We Keep — Family, Care, Community, and Loneliness in a World of Intelligent Machines",
+      article: { label: "How to Rest Without Guilt", href: "../healing/how-to-rest-without-guilt.html" },
+      workbook: { label: "Workbook: Worthy", href: "../workbooks/worthy/" }
+    },
+    civic: {
+      name: "The Civic Steward",
+      badge: "Fairness, Voice & Human Accountability",
+      icon: "scales",
+      quote: "Who holds the pen matters—and all of us belong in the room where the rules are written.",
+      personalInsight: "You are drawn to the deeper civic question of the AI era: who decides, who benefits, and who is accountable? Your purpose comes alive when you speak up for fairness, transparency, and democratic participation in your school, workplace, town, or reading group.",
+      leaderInsight: "You are the steward every board and institution needs right now. You insist that AI remain an auditable advisor—never an unaccountable decision-maker—and you build governance structures rooted in legitimacy and human recourse.",
+      personalSteps: [
+        "Explore the 'Who Should Decide?' Governance Explorer to sharpen your own hierarchy of civic values.",
+        "Ask one clarifying question wherever automated tools touch your life (school, workplace, local services): 'Who can review this decision?'",
+        "Start or join a thoughtful book club or civic salon to discuss how your community wants technology governed."
+      ],
+      leaderSteps: [
+        "Establish a clear human-in-the-loop review and appeal process for any AI-assisted hiring, lending, or evaluation tool.",
+        "Publish a plain-language transparency note explaining where your organization uses AI and how privacy is protected.",
+        "Invite frontline staff and community stakeholders—not only engineers—into AI governance decisions."
+      ],
+      book: "Book 04: Who Decides? — Democracy, Algorithms, and the Question of AI Governance",
+      article: { label: "How to Trust Yourself Again", href: "../healing/how-to-trust-yourself-again.html" },
+      workbook: { label: "Explore All Golden Seam Workbooks", href: "../workbooks/" }
+    },
+    contemplative: {
+      name: "The Kintsugi Contemplative",
+      badge: "Wisdom, Stillness & Deep Roots",
+      icon: "leaf",
+      quote: "What is ancient in us—attention, gratitude, and sacred rest—cannot be outpaced by software.",
+      personalInsight: "While the world accelerates, your soul reaches for depth, stillness, and enduring wisdom. Drawing from traditions like kintsugi, ikigai, and Sabbath rest, your path is to model a calmer, unhurried way of being human that steadies everyone around you.",
+      leaderInsight: "You bring grounded wisdom to fast-moving rooms. Instead of reacting to every headline, you help organizations slow down, distinguish real value from noise, and design humane rhythms that prevent burnout.",
+      personalSteps: [
+        "Designate one weekly half-day of deliberate digital quiet—no feeds, no prompts, just paper, nature, or conversation.",
+        "Keep a small kintsugi reflection journal: each Friday, write one thing that felt fractured this week and one quiet strength forming inside it.",
+        "Pair reflection with gentle physical grounding—a morning walk, tea ritual, or unhurried creative practice."
+      ],
+      leaderSteps: [
+        "Replace 'always-on' urgency with clear deep-work windows and genuine offline boundaries for your team.",
+        "Open major technology decisions with a pause question: 'Does this make our people more present, or merely busier?'",
+        "Invest in reflective retreats or quiet quarterly reviews focused on long-term mission over short-term chatter."
+      ],
+      book: "Book 05: The Wisdom We Already Carry — Ikigai, Vocation, Sabbath, and Kintsugi for the Age of AI",
+      article: { label: "How to Rest Without Guilt", href: "../healing/how-to-rest-without-guilt.html" },
+      workbook: { label: "Workbook: Coming Home to Your Body", href: "../workbooks/coming-home-to-your-body/" }
+    },
+    maker: {
+      name: "The Human-Hours Maker",
+      badge: "Original Craft & Living Voice",
+      icon: "brush",
+      quote: "Some things matter not because they are fast, but because a human heart stayed with them.",
+      personalInsight: "You are wired to make, write, teach, design, or create work that carries a living fingerprint. As synthetic content floods the world, authentic human craft—imperfect, lived-in, and deeply felt—becomes rarer and more treasured.",
+      leaderInsight: "You champion original human creativity and voice inside your organization. You use AI selectively for logistics while fiercely protecting human authorship, taste, storytelling, and craft.",
+      personalSteps: [
+        "Protect three 'Human Hours' each week dedicated to making something completely by hand or in your own voice—with zero AI generation.",
+        "Share your process, not just polished results; people hunger for the real story behind human craft.",
+        "Notice what creative urge you set aside years ago and give it a small, playful 15-minute revival."
+      ],
+      leaderSteps: [
+        "Set clear creative standards distinguishing behind-the-scenes research tools from customer-facing human voice and art.",
+        "Give makers and thinkers uninterrupted studio blocks instead of filling every saved hour with meetings.",
+        "Celebrate original judgment, taste, and storytelling as your organization's unmistakable signature."
+      ],
+      book: "Book 06: What Remains Ours — Creativity, Conscience, Love, and the Human Part of Purpose",
+      article: { label: "Signs You Are Outgrowing Your Life", href: "../healing/signs-you-are-outgrowing-your-life.html" },
+      workbook: { label: "Workbook: Awakening", href: "../workbooks/awakening/" }
+    },
+    reinventor: {
+      name: "The Gentle Reinventor",
+      badge: "Fresh Chapters & Honest Audits",
+      icon: "spark",
+      quote: "You do not have to wait for disruption to choose a truer chapter; you can begin gently today.",
+      personalInsight: "Changing times have stirred a quiet truth in you: some old roles no longer fit. Your path is an honest, compassionate reinvention—taking stock of what you carry, releasing what has run its course, and testing a new direction through small, brave steps.",
+      leaderInsight: "You see this moment as a healthy invitation to retire legacy busywork and reimagine roles around higher purpose. Your calm willingness to experiment gives others permission to grow without shame.",
+      personalSteps: [
+        "Do a 3-column Purpose Audit on paper today: What to Keep, What to Release, and What to Begin.",
+        "Pick one tiny 14-day experiment—a class, a volunteer role, a new project—before making any sweeping leap.",
+        "Explore the Starting Over workbook to consider your next steps with self-compassion."
+      ],
+      leaderSteps: [
+        "Run small, time-boxed 30-day pilot projects with clear learning goals before committing to organization-wide shifts.",
+        "Create safe 'role-redesign' conversations where team members can propose how their strengths should evolve.",
+        "Retire at least two outdated reports or rituals every time you introduce a new tool."
+      ],
+      book: "Book 07: The Purpose Audit — A 30-Day Workbook for Women to Map Meaning in the Age of AI",
+      article: { label: "Starting Over as a Woman", href: "../healing/starting-over-as-a-woman.html" },
+      workbook: { label: "Workbook: Starting Over", href: "../workbooks/starting-over/" }
+    },
+    navigator: {
+      name: "The Courageous Navigator",
+      badge: "Adaptability & Clear Horizons",
+      icon: "sun",
+      quote: "The map is still being drawn—and a steady compass beats a rigid plan every time.",
+      personalInsight: "You combine curiosity with grounded pragmatism. Instead of freezing in uncertainty or chasing every trend, your strength is navigating open water—rehearsing multiple scenarios, staying nimble, and choosing work and relationships that stay resilient no matter which future arrives.",
+      leaderInsight: "You lead with scenario fluency. Rather than betting your organization on one fragile forecast, you prepare adaptable strategies that stay strong across multiple 2027–2045 futures.",
+      personalSteps: [
+        "Test all four presets in our Future Scenarios Explorer and write down one habit that would serve you well in all four.",
+        "Build a 'resilience portfolio': one practical skill, one community connection you choose, and one restorative personal practice.",
+        "Review your compass every quarter—adjusting course calmly as tools and opportunities evolve."
+      ],
+      leaderSteps: [
+        "Use the 2027–2045 Scenarios Explorer in your next leadership retreat to stress-test your three-year plan.",
+        "Identify 'no-regret' investments—trust, cross-training, and human service—that pay off under every scenario.",
+        "Keep strategic bets modular so your organization can pivot smoothly without whiplash."
+      ],
+      book: "Book 02: Four Roads Ahead & Book 07: The Purpose Audit",
+      article: { label: "Finding Yourself When Life Changes", href: "../healing/finding-yourself-when-life-changes.html" },
+      workbook: { label: "Explore All Golden Seam Workbooks", href: "../workbooks/" }
+    }
+  };
+
+  const STEP_LABELS = ["Rhythm", "Strengths", "Change", "Anchor", "Circle", "Horizon"];
+  const NODE_XS = [48, 176, 304, 432, 560, 688];
+
+  function currentQuestionKey() {
+    const n = history.length;
+    if (n === 0) return "q1";
+    if (n === 1) return "q2";
+    if (n === 2) return "q3";
+    if (n === 3) return history[2].branch || "q4_build";
+    if (n === 4) return "q5";
+    if (n === 5) return "q6";
+    return null;
+  }
+
+  function computeArchetype() {
+    const scores = { architect: 0, bridge: 0, table: 0, civic: 0, contemplative: 0, maker: 0, reinventor: 0, navigator: 0 };
+    history.forEach((h, idx) => {
+      const weight = idx === 5 ? 1.25 : 1;
+      for (const [k, v] of Object.entries(h.tags || {})) {
+        scores[k] = (scores[k] || 0) + v * weight;
+      }
+    });
+    let best = "architect", bestVal = -1;
+    for (const [k, v] of Object.entries(scores)) {
+      if (v > bestVal) { bestVal = v; best = k; }
+    }
+    return best;
+  }
+
+  function renderSeamMap() {
+    const completed = history.length;
+    const total = 6;
+    const pct = completed / total;
+    const pathEl = document.getElementById("seam-gold-path");
+    const len = Math.ceil(pathEl.getTotalLength ? pathEl.getTotalLength() : 680);
+    pathEl.style.strokeDasharray = String(len);
+    pathEl.style.strokeDashoffset = String(Math.round(len * (1 - pct)));
+
+    const nodesG = document.getElementById("seam-nodes");
+    nodesG.innerHTML = NODE_XS.map((x, i) => {
+      const done = i < completed;
+      const active = i === completed && completed < total;
+      const fill = done ? "#b08d3e" : active ? "#fbf8f1" : "#efe7d8";
+      const stroke = done || active ? "#7d6236" : "rgba(125,98,54,0.35)";
+      const r = active ? 9 : done ? 8 : 6;
+      return '<g class="seam-node">' +
+        (active ? '<circle cx="' + x + '" cy="34" r="14" fill="rgba(201,168,106,0.22)"/>' : '') +
+        '<circle cx="' + x + '" cy="34" r="' + r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>' +
+        '<text x="' + x + '" y="62" class="seam-node-label ' + (done || active ? 'is-done' : '') + '">' + STEP_LABELS[i] + '</text>' +
+      '</g>';
+    }).join("");
+
+    const qKey = currentQuestionKey();
+    const progLabel = document.getElementById("progress-label");
+    if (qKey) {
+      progLabel.textContent = "Step " + (completed + 1) + " of 6 · " + QUESTIONS[qKey].topic;
+    } else {
+      progLabel.textContent = "Your Golden Seam Path · Complete";
+    }
+    document.getElementById("mode-indicator").textContent = mode === "leader" ? "Team & Organization Lens" : "Personal Lens";
+  }
+
+  function renderQuestion() {
+    const qKey = currentQuestionKey();
+    const qStage = document.getElementById("question-stage");
+    const rStage = document.getElementById("result-stage");
+    renderSeamMap();
+
+    if (!qKey) {
+      qStage.classList.add("hidden");
+      rStage.classList.remove("hidden");
+      renderResult();
+      return;
+    }
+
+    rStage.classList.add("hidden");
+    qStage.classList.remove("hidden");
+    const q = QUESTIONS[qKey];
+    const copy = mode === "leader" ? q.leader : q.personal;
+
+    qStage.innerHTML =
+      '<div class="q-meta">' +
+        '<span class="badge">' + q.topic + '</span>' +
+        '<span class="small-sans">Question ' + q.step + ' of 6</span>' +
+      '</div>' +
+      '<h2 class="q-title">' + copy.title + '</h2>' +
+      '<p class="q-sub">' + copy.sub + '</p>' +
+      '<div class="choices-grid">' +
+        q.choices.map((c, idx) =>
+          '<button type="button" class="choice-btn" data-choice="' + idx + '">' +
+            '<span class="choice-icon" aria-hidden="true">' + ICONS[c.icon] + '</span>' +
+            '<span><span class="choice-label">' + c.label + '</span>' +
+            '<span class="choice-desc">' + c.desc + '</span></span>' +
+          '</button>'
+        ).join("") +
+      '</div>' +
+      '<div class="stage-nav">' +
+        '<button type="button" class="btn btn-ghost btn-sm" id="btn-back" ' + (history.length === 0 ? 'disabled style="opacity:.4;pointer-events:none;"' : '') + '>&larr; Previous</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" id="btn-restart-mid">Start Over</button>' +
+      '</div>';
+
+    qStage.querySelectorAll(".choice-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-choice"));
+        const c = q.choices[idx];
+        history.push({ qId: qKey, choiceIndex: idx, shortLabel: c.short, tags: c.tags, branch: c.branch });
+        renderQuestion();
+      });
+    });
+
+    const backBtn = document.getElementById("btn-back");
+    if (backBtn) backBtn.addEventListener("click", () => { if (history.length > 0) { history.pop(); renderQuestion(); } });
+    const restMid = document.getElementById("btn-restart-mid");
+    if (restMid) restMid.addEventListener("click", () => { history = []; renderQuestion(); });
+  }
+
+  function downloadShareCard(arch, isLeader) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 680;
+    const ctx = canvas.getContext("2d");
+
+    // Warm ivory background
+    const bg = ctx.createLinearGradient(0, 0, 1080, 680);
+    bg.addColorStop(0, "#fbf8f1");
+    bg.addColorStop(1, "#f0e5d1");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1080, 680);
+
+    // Subtle kintsugi gold seam across card
+    ctx.strokeStyle = "rgba(176, 141, 62, 0.38)";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(40, 590);
+    ctx.bezierCurveTo(320, 470, 640, 250, 1040, 95);
+    ctx.stroke();
+
+    // Inner border
+    ctx.strokeStyle = "rgba(125, 98, 54, 0.45)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(36, 36, 1008, 608);
+
+    // Kicker
+    ctx.fillStyle = "#7d6236";
+    ctx.font = "500 20px Jost, Arial, sans-serif";
+    ctx.fillText(isLeader ? "THE HUMAN SEASON · TEAM & ORGANIZATION PATH" : "THE HUMAN SEASON · MY AI-ERA LIFE PATH", 82, 118);
+
+    // Archetype title
+    ctx.fillStyle = "#2b2a28";
+    ctx.font = "italic 600 66px Georgia, serif";
+    ctx.fillText(arch.name, 82, 204);
+
+    // Badge
+    ctx.fillStyle = "#5c6d50";
+    ctx.font = "500 24px Jost, Arial, sans-serif";
+    ctx.fillText(arch.badge.toUpperCase(), 82, 254);
+
+    // Quote wrapped
+    ctx.fillStyle = "#57534c";
+    ctx.font = "italic 32px Georgia, serif";
+    const words = ('"' + arch.quote + '"').split(" ");
+    let line = "", y = 336;
+    for (const w of words) {
+      const test = line + w + " ";
+      if (ctx.measureText(test).width > 900) {
+        ctx.fillText(line.trim(), 82, y);
+        line = w + " ";
+        y += 46;
+      } else line = test;
+    }
+    ctx.fillText(line.trim(), 82, y);
+
+    // Book & footer
+    ctx.fillStyle = "#7d6236";
+    ctx.font = "500 22px Jost, Arial, sans-serif";
+    let bookLine = "Companion Book: " + arch.book.split(" — ")[0] + " (in development)";
+    ctx.fillText(bookLine, 82, 542);
+    ctx.fillStyle = "#756f66";
+    ctx.font = "400 20px Jost, Arial, sans-serif";
+    ctx.fillText("goldenseamhealing.com/the-human-season/", 82, 596);
+
+    const a = document.createElement("a");
+    a.download = "golden-seam-" + arch.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  }
+
+  function renderResult() {
+    const key = computeArchetype();
+    const arch = ARCHETYPES[key];
+    const isLeader = mode === "leader";
+    const insight = isLeader ? arch.leaderInsight : arch.personalInsight;
+    const steps = isLeader ? arch.leaderSteps : arch.personalSteps;
+    const rStage = document.getElementById("result-stage");
+
+    rStage.innerHTML =
+      '<div class="result-hero-card">' +
+        '<div class="result-emblem" aria-hidden="true">' + ICONS[arch.icon] + '</div>' +
+        '<p class="kicker">' + (isLeader ? 'Your Team &amp; Organization Path' : 'Your Personal AI-Era Path') + ' &middot; ' + arch.badge + '</p>' +
+        '<h2 style="font-size:clamp(32px,4.8vw,48px);">' + arch.name + '</h2>' +
+        '<p class="result-quote">"' + arch.quote + '"</p>' +
+        '<p style="font-size:19px; color:var(--ivory); margin:0;">' + insight + '</p>' +
+        '<div class="trail-pills" aria-label="Choices you made">' +
+          history.map((h, i) => '<span class="trail-pill">' + (i + 1) + '. ' + h.shortLabel + '</span>').join("") +
+        '</div>' +
+        '<div class="share-bar">' +
+          '<button type="button" class="btn btn-sm" id="btn-copy-result">Copy Shareable Summary</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" id="btn-download-card">Download Result Card (PNG)</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" id="btn-restart-end">Trace Another Path</button>' +
+          '<span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="panel" style="margin-top:22px;">' +
+        '<p class="kicker">Three Concrete Next Steps</p>' +
+        '<h3>' + (isLeader ? 'How to lead your team from here' : 'Gentle steps you can take this week') + '</h3>' +
+        '<ol class="steps-list">' +
+          steps.map((s, idx) => '<li><span class="step-num">' + (idx + 1) + '</span><span>' + s + '</span></li>').join("") +
+        '</ol>' +
+        '<div class="book-callout">' +
+          '<p class="kicker" style="color:var(--sage-deep); margin-bottom:4px;">Your Companion Book in The Human Season &middot; In Development</p>' +
+          '<p style="margin:0 0 12px; font-size:19px;"><strong>' + arch.book + '</strong></p>' +
+          '<div class="btn-row">' +
+            '<a class="btn btn-sm btn-sage" href="' + arch.article.href + '">Read Now: ' + arch.article.label + '</a>' +
+            '<a class="btn btn-sm btn-ghost" href="' + arch.workbook.href + '">' + arch.workbook.label + '</a>' +
+            '<a class="btn btn-sm btn-ghost" href="/the-human-season/scenarios.html">Test 2027–2045 Scenarios &rarr;</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      "<aside class=\"gs-optin\" aria-label=\"Workbooks and free guide for women\">\n<p class=\"kicker\">For Women Navigating What's Next</p>\n<h3>Begin with a gentler step today.</h3>\n<p>Whether your days center on paid work, raising children, caring for someone you love, or volunteering, your sense of purpose belongs to you.</p>\n<div class=\"btn-row\" style=\"justify-content:center;\">\n<a class=\"btn btn-sm\" href=\"/workbooks/starting-over/\">Starting Over Workbook</a>\n<a class=\"btn btn-sm btn-sage\" href=\"/workbooks/worthy/\">Worthy Workbook</a>\n<a class=\"btn btn-sm btn-ghost\" href=\"/love-letters/\">Free Guide: Love Letters to Yourself</a>\n</div>\n</aside>";
+
+    document.getElementById("btn-copy-result").addEventListener("click", () => {
+      const summary = "My Human Season AI-Era Path (" + (isLeader ? "Team & Organization" : "Personal") + "): " +
+        arch.name + " — \"" + arch.quote + "\"\nCompanion book: " + arch.book +
+        "\nExplore yours at https://goldenseamhealing.com/the-human-season/life-path.html";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).then(() => {
+          document.getElementById("copy-feedback").textContent = "Copied to clipboard!";
+        }).catch(() => {
+          document.getElementById("copy-feedback").textContent = "Summary ready to copy.";
+        });
+      } else {
+        document.getElementById("copy-feedback").textContent = "Summary: " + arch.name;
+      }
+    });
+
+    document.getElementById("btn-download-card").addEventListener("click", () => downloadShareCard(arch, isLeader));
+    document.getElementById("btn-restart-end").addEventListener("click", () => { history = []; renderQuestion(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  }
+
+  // Mode toggle bindings
+  const btnPersonal = document.getElementById("mode-personal");
+  const btnLeader = document.getElementById("mode-leader");
+  function setMode(next) {
+    mode = next;
+    btnPersonal.classList.toggle("is-active", mode === "personal");
+    btnPersonal.setAttribute("aria-pressed", String(mode === "personal"));
+    btnLeader.classList.toggle("is-active", mode === "leader");
+    btnLeader.setAttribute("aria-pressed", String(mode === "leader"));
+    renderQuestion();
+  }
+  btnPersonal.addEventListener("click", () => setMode("personal"));
+  btnLeader.addEventListener("click", () => setMode("leader"));
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>

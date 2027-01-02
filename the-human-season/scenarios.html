@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Future Scenarios Explorer (2027–2045) | The Human Season | Golden Seam</title>
+  <meta name="description" content="Move six transparent sliders to explore four illustrative 2027–2045 AI-era scenarios—Abundance, Hybrid, Guardianship, and Fracture—with a live 2x2 matrix, 2030/2035/2045 indicators, and sourced baselines.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://goldenseamhealing.com/the-human-season/scenarios.html">
+  <meta property="og:url" content="https://goldenseamhealing.com/the-human-season/scenarios.html">
+  <meta property="og:site_name" content="Golden Seam">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Future Scenarios Explorer (2027–2045) | The Human Season | Golden Seam">
+  <meta property="og:image" content="https://goldenseamhealing.com/the-human-season/img/scenario-abundance.webp">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="author" content="Golden Seam Healing">
+  <link rel="stylesheet" href="purpose.css">
+  <style>
+    .preset-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
+    .preset-btn {
+      font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 9px 15px; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: var(--panel); color: var(--muted); cursor: pointer; transition: all .18s ease;
+    }
+    .preset-btn:hover { border-color: var(--gold-bright); color: var(--ivory); }
+    .preset-btn.is-active { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+    .sim-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    @media (min-width: 940px) { .sim-layout { grid-template-columns: 0.95fr 1.05fr; } }
+
+    .matrix-svg { width: 100%; height: auto; display: block; }
+    .matrix-dot { transition: cx .35s ease, cy .35s ease; }
+
+    .likelihood-row {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px;
+    }
+    @media (min-width: 560px) { .likelihood-row { grid-template-columns: repeat(4, 1fr); } }
+    .lik-chip {
+      background: rgba(246, 241, 231, 0.8); border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 8px 10px; text-align: center; font-family: var(--sans);
+    }
+    .lik-chip.is-top { background: var(--gold-tint); border-color: var(--gold-bright); }
+    .lik-name { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .lik-pct { display: block; font-size: 18px; font-weight: 600; color: var(--ivory); margin-top: 2px; }
+
+    .horizon-table {
+      width: 100%; border-collapse: collapse; margin-top: 14px; font-family: var(--sans); font-size: 13.5px;
+    }
+    .horizon-table th, .horizon-table td {
+      padding: 10px 8px; border-bottom: 1px solid rgba(125,98,54,0.16); text-align: right;
+    }
+    .horizon-table th:first-child, .horizon-table td:first-child { text-align: left; }
+    .horizon-table th { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .horizon-table td:first-child { color: var(--ivory); font-weight: 500; }
+
+    .metric-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 12px; }
+    .metric-tab {
+      font-family: var(--sans); font-size: 11.5px; padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--cream); color: var(--muted); cursor: pointer;
+    }
+    .metric-tab.is-active { background: var(--sage); color: var(--ink); border-color: var(--sage); }
+
+    .chart-svg { width: 100%; height: auto; display: block; }
+
+    .scen-gallery { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
+    @media (min-width: 680px) { .scen-gallery { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1040px) { .scen-gallery { grid-template-columns: repeat(4, 1fr); } }
+    .scen-card {
+      text-align: left; padding: 0; background: var(--panel); border: 1.5px solid var(--line);
+      border-radius: var(--radius); overflow: hidden; cursor: pointer;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .scen-card:hover { transform: translateY(-3px); border-color: var(--gold-soft); box-shadow: var(--shadow-sm); }
+    .scen-card.is-selected { border-color: var(--gold-bright); box-shadow: var(--shadow-gold); }
+    .scen-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .scen-card-body { padding: 14px 16px 16px; }
+    .scen-card-body h3 { font-size: 21px; font-style: italic; margin-bottom: 4px; }
+    .scen-card-body p { margin: 0; font-family: var(--sans); font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+    .eq-box {
+      background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+      color: var(--ivory); overflow-x: auto; line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="gs-header">
+    <div class="gs-backbar">
+      <div class="gs-backbar-inner">
+        <a href="/">Golden Seam &middot; Main Site</a>
+        <span>A Golden Seam Series</span>
+      </div>
+    </div>
+    <div class="gs-header-inner">
+      <div class="gs-brand-stack">
+        <a class="gs-wordmark" href="/the-human-season/" aria-label="The Human Season: Meaning and Purpose for Women in the Age of AI, a Golden Seam series">
+          <span class="gs-wordmark-main">The Human Season</span>
+          <span class="gs-wordmark-by">a Golden Seam series</span>
+        </a>
+      </div>
+      <nav class="gs-nav" id="gs-nav" aria-label="The Human Season navigation">
+        <a href="/the-human-season/" class="" >The Human Season</a>
+        <a href="/the-human-season/life-path.html" class="" >Life-Path Tree</a>
+        <a href="/the-human-season/scenarios.html" class="is-active" aria-current="page">2027–2045 Scenarios</a>
+        <a href="/the-human-season/governance.html" class="" >Who Decides?</a>
+        <a href="/healing/">Healing &amp; Growth</a>
+        <a href="/workbooks/">Workbooks</a>
+      </nav>
+      <button class="gs-menu-btn" id="gs-menu-btn" type="button" aria-expanded="false" aria-controls="gs-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+    </div>
+  </header>
+
+<main id="main" class="wrap" style="padding-top:28px; padding-bottom:44px;">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px;">
+    <div style="max-width:680px;">
+      <p class="kicker">Interactive Model &middot; 2027–2045</p>
+      <h1>Future Scenarios Explorer</h1>
+      <p class="lead">Adjust six societal assumptions—from AI speed and task automation to safety nets, human agency, and community strength—to see which future takes shape and how to prepare. Consider paid work alongside parenting, caregiving, and volunteering.</p>
+    </div>
+    <div class="mode-toggle-wrap" role="group" aria-label="Choose guidance lens">
+      <button type="button" class="mode-btn is-active" id="lens-personal" aria-pressed="true">For Me</button>
+      <button type="button" class="mode-btn" id="lens-leader" aria-pressed="false">For My Team or Organization</button>
+    </div>
+  </div>
+
+  <div class="illustrative-note" style="margin-top:18px;">
+    <span><strong>Illustrative model, not a forecast:</strong> Some starting values draw on published statistics, cited beside each figure below; others are model assumptions. All trajectories show how choices interact under those assumptions—never a prediction of one fixed future.</span>
+  </div>
+
+  <div class="preset-bar" role="group" aria-label="Scenario presets">
+    <button type="button" class="preset-btn" data-preset="Abundance">Abundance</button>
+    <button type="button" class="preset-btn is-active" data-preset="Hybrid">Hybrid</button>
+    <button type="button" class="preset-btn" data-preset="Guardianship">Guardianship</button>
+    <button type="button" class="preset-btn" data-preset="Fracture">Fracture</button>
+    <button type="button" class="preset-btn" data-preset="Balanced">Balanced Middle</button>
+  </div>
+
+  <div class="sim-layout">
+    <!-- Left column: Sliders -->
+    <section class="panel" aria-label="Model assumptions">
+      <p class="kicker">Step 1 &middot; Shape the Assumptions</p>
+      <h2 style="font-size:28px; margin-bottom:16px;">Six levers that steer the AI era</h2>
+      <div class="slider-group" id="sliders-container"></div>
+    </section>
+
+    <!-- Right column: Live 2x2 Matrix + Scenario readout -->
+    <section class="panel" aria-live="polite" aria-label="Live scenario position">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <p class="kicker" style="margin-bottom:4px;">Live Positioning (Illustrative)</p>
+          <h2 id="active-scen-title" style="font-size:32px;">Hybrid</h2>
+        </div>
+        <span class="badge" id="active-scen-axes">Shared Gains 48 &middot; Human Agency 81</span>
+      </div>
+      <p id="active-scen-desc" class="muted" style="margin:0 0 14px; font-size:17px;"></p>
+
+      <p class="model-label">Illustrative model, not a forecast</p>
+      <svg class="matrix-svg" viewBox="0 0 520 340" role="img" aria-label="2 by 2 scenario matrix showing current position">
+        <!-- Quadrant backgrounds -->
+        <rect id="q-Hybrid" x="64" y="24" width="212" height="132" rx="6" fill="#f3ebd8" stroke="rgba(125,98,54,0.2)"/>
+        <rect id="q-Abundance" x="276" y="24" width="212" height="132" rx="6" fill="#e8ece1" stroke="rgba(92,109,80,0.25)"/>
+        <rect id="q-Fracture" x="64" y="156" width="212" height="132" rx="6" fill="#f4e7e1" stroke="rgba(142,95,88,0.22)"/>
+        <rect id="q-Guardianship" x="276" y="156" width="212" height="132" rx="6" fill="#ede8df" stroke="rgba(125,98,54,0.2)"/>
+
+        <!-- Quadrant titles -->
+        <text x="170" y="52" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="20" fill="#2b2a28">Hybrid</text>
+        <text x="170" y="70" text-anchor="middle" font-family="Jost, sans-serif" font-size="10.5" fill="#57534c">High agency · Uneven gains</text>
+
+        <text x="382" y="52" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="20" fill="#2b2a28">Abundance</text>
+        <text x="382" y="70" text-anchor="middle" font-family="Jost, sans-serif" font-size="10.5" fill="#435338">High agency · Broadly shared</text>
+
+        <text x="170" y="262" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="20" fill="#2b2a28">Fracture</text>
+        <text x="170" y="280" text-anchor="middle" font-family="Jost, sans-serif" font-size="10.5" fill="#8e5f58">Low agency · Concentrated gains</text>
+
+        <text x="382" y="262" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="20" fill="#2b2a28">Guardianship</text>
+        <text x="382" y="280" text-anchor="middle" font-family="Jost, sans-serif" font-size="10.5" fill="#57534c">Low agency · Material safety net</text>
+
+        <!-- Crosshairs -->
+        <line x1="276" y1="24" x2="276" y2="288" stroke="#7d6236" stroke-width="1.3" stroke-dasharray="4 4"/>
+        <line x1="64" y1="156" x2="488" y2="156" stroke="#7d6236" stroke-width="1.3" stroke-dasharray="4 4"/>
+
+        <!-- Axis labels -->
+        <text x="68" y="314" font-family="Jost, sans-serif" font-size="11" fill="#57534c">&larr; Concentrated gains</text>
+        <text x="484" y="314" text-anchor="end" font-family="Jost, sans-serif" font-size="11" fill="#57534c">Broadly shared gains &rarr;</text>
+        <text x="20" y="156" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" fill="#57534c" transform="rotate(-90 20 156)">Low agency &harr; High human agency</text>
+
+        <!-- Live glowing gold marker -->
+        <circle id="matrix-halo" class="matrix-dot" cx="276" cy="156" r="18" fill="rgba(176,141,62,0.22)"/>
+        <circle id="matrix-pin" class="matrix-dot" cx="276" cy="156" r="8" fill="#b08d3e" stroke="#fbf8f1" stroke-width="2.5"/>
+      </svg>
+
+      <p class="small-sans" style="margin:10px 0 0;"><strong>Illustrative model, not a forecast.</strong> The percentages below measure proximity to each scenario in this model; they are not real-world probabilities.</p>
+      <div class="likelihood-row" id="likelihood-row" aria-label="Illustrative proximity to each scenario"></div>
+    </section>
+  </div>
+
+  <!-- Indicators & Chart -->
+  <section class="grid-2" style="margin-top:24px;">
+    <div class="panel">
+      <p class="kicker">Illustrative Milestones</p>
+      <h2 style="font-size:28px;">2030, 2035 &amp; 2045 Indicators</h2>
+      <p class="small-sans" style="margin:6px 0 0;">All projected figures below are illustrative outputs of the transparent model, not forecasts.</p>
+      <p class="model-label">Illustrative model, not a forecast</p>
+      <div class="table-scroll"><table class="horizon-table" aria-label="Illustrative 2027 to 2045 indicators">
+        <thead>
+          <tr>
+            <th>Indicator (Illustrative)</th>
+            <th>2027 Start</th>
+            <th>2030</th>
+            <th>2035</th>
+            <th>2045</th>
+          </tr>
+        </thead>
+        <tbody id="horizon-tbody"></tbody>
+      </table></div>
+    </div>
+
+    <div class="panel">
+      <p class="kicker">Trajectory &amp; Sensitivity Band (2027–2045)</p>
+      <h2 id="chart-heading" style="font-size:28px;">Sense of Meaning / Purpose Index</h2>
+      <div class="metric-tabs" id="metric-tabs" role="tablist" aria-label="Choose chart indicator"></div>
+            <p class="small-sans" id="chart-source" style="margin:0 0 8px;"></p>
+<p class="model-label">Illustrative model, not a forecast</p>
+      <svg id="trajectory-svg" class="chart-svg" viewBox="0 0 520 230" role="img" aria-label="Illustrative trajectory chart from 2027 to 2045"></svg>
+      <p class="small-sans" style="margin:8px 0 0;">The shaded band shows how much the result could vary under different assumptions.</p>
+    </div>
+  </section>
+
+<section class="panel baseline-sources" style="margin-top:24px;" aria-labelledby="baseline-heading">
+    <p class="kicker">Where the Model Starts</p>
+    <h2 id="baseline-heading" style="font-size:28px;">Published figures behind the starting values</h2>
+    <ul class="source-list">
+      <li><strong>Employment:</strong> U.S. unemployment was 4.0% in November 2026 <a class="cite" href="https://www.bls.gov/news.release/archives/empsit_12042026.htm">(BLS, Dec 2026)</a>. The model starts with the remaining 96% of the labor force employed.</li>
+      <li><strong>Inequality:</strong> The Gini index for U.S. household income was 0.488 in 2024 <a class="cite" href="https://www.census.gov/newsroom/press-releases/2025/income-poverty-health-insurance-coverage.html">(U.S. Census Bureau, Sep 2025)</a>.</li>
+      <li><strong>Loneliness:</strong> Approximately half of U.S. adults reported measurable loneliness even before the COVID-19 pandemic <a class="cite" href="https://www.hhs.gov/about/news/2023/05/03/new-surgeon-general-advisory-raises-alarm-about-devastating-impact-epidemic-loneliness-isolation-united-states.html">(U.S. Surgeon General, May 2023)</a>. The model uses 50% as an approximate starting value.</li>
+      <li><strong>Institutional trust:</strong> 27% of Americans expressed a great deal or quite a lot of confidence in major U.S. institutions, on average <a class="cite" href="https://news.gallup.com/poll/712436/confidence-institutions-remains-near-time-low.aspx">(Gallup, Jul 2026)</a>.</li>
+      <li><strong>AI exposure (context):</strong> Almost 40% of global employment is exposed to AI, and about 60% in advanced economies <a class="cite" href="https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity">(IMF, Jan 2024)</a>.</li>
+      <li><strong>Job shifts (published employer estimate, context):</strong> Employers expect 170 million new jobs and 92 million displaced jobs worldwide by 2030, a net gain of 78 million <a class="cite" href="https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/">(WEF, Jan 2025)</a>.</li>
+    </ul>
+    <p class="small-sans" style="margin-bottom:0;">The starting income index (100), care-time index (100), and 40-hour paid workweek are model assumptions. The model tracks paid employment; parenting, caregiving, and volunteering that go unpaid are not counted in its employment figures.</p>
+  </section>
+
+  <!-- Tailored Personal / Leader Takeaway -->
+  <section class="panel" style="margin-top:24px; background:linear-gradient(135deg, var(--panel), #f4ead9);">
+    <p class="kicker" id="lens-kicker">What This Scenario Means for You</p>
+    <h2 id="lens-heading" style="font-size:30px;">Navigating Hybrid with intention</h2>
+    <p id="lens-body" style="font-size:18.5px; color:var(--ivory); margin:10px 0 16px;"></p>
+    <div class="btn-row">
+      <a class="btn btn-sm" href="/the-human-season/life-path.html">Trace Your Personal Life-Path &rarr;</a>
+      <a class="btn btn-sm btn-ghost" href="/the-human-season/governance.html">Explore Who Should Decide &rarr;</a>
+      <a class="btn btn-sm btn-ghost" href="/workbooks/starting-over/">Workbook: Starting Over</a>
+    </div>
+  </section>
+
+  <!-- 4 Photorealistic Scenario Cards -->
+  <section class="section-tight" aria-labelledby="gallery-heading">
+    <p class="kicker">Click Any Scenario to Load Its Assumptions</p>
+    <h2 id="gallery-heading">Four Roads Ahead (Book 02, in development)</h2>
+    <div class="scen-gallery" id="scen-gallery">
+      <button type="button" class="scen-card" data-preset="Abundance">
+        <img src="img/scenario-abundance.webp" alt="Warm sunlit community workshop representing the Abundance scenario" width="520" height="292" loading="lazy">
+        <div class="scen-card-body">
+          <h3>Abundance</h3>
+          <p>Broadly shared productivity gains, generous reskilling, high human agency, and thriving local community.</p>
+        </div>
+      </button>
+      <button type="button" class="scen-card is-selected" data-preset="Hybrid">
+        <img src="img/scenario-hybrid.webp" alt="Woman working calmly with warm light and modern tools representing the Hybrid scenario" width="520" height="292" loading="lazy">
+        <div class="scen-card-body">
+          <h3>Hybrid</h3>
+          <p>Humans retain strong agency and many adapt creatively, but gains distribute unevenly without stronger safety nets.</p>
+        </div>
+      </button>
+      <button type="button" class="scen-card" data-preset="Guardianship">
+        <img src="img/scenario-guardianship.webp" alt="Quiet orderly neighborhood representing the Guardianship scenario" width="520" height="292" loading="lazy">
+        <div class="scen-card-body">
+          <h3>Guardianship</h3>
+          <p>Material needs are broadly cushioned by redistribution, yet citizens hold less voice as automated systems steer daily life.</p>
+        </div>
+      </button>
+      <button type="button" class="scen-card" data-preset="Fracture">
+        <img src="img/scenario-fracture.webp" alt="Quiet dusk street representing the Fracture scenario" width="520" height="292" loading="lazy">
+        <div class="scen-card-body">
+          <h3>Fracture</h3>
+          <p>Fast automation with weak safety nets, concentrated power, rising inequality, and strained social trust.</p>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- Expandable Transparent Methodology & Sources -->
+  <details class="gs-details">
+    <summary>How this model works: formulas, parameters, limitations &amp; sourced baselines</summary>
+    <div class="details-body">
+      <p><strong>Purpose of the model:</strong> This simulator is a transparent, illustrative systems model—<em>not</em> an econometric prediction. Its goal is to make visible how six societal choices interact between 2027 and 2045.</p>
+      <div class="eq-box">
+t = year - 2027 (0 to 18)
+k = 0.06 + (0.30 - 0.06) * (speed / 100)
+a(t) = A * (1 - exp(-k * t))                                      // Effective share of tasks automated
+disp(t) = theta * a(t) * (1 - 0.6 * S);  reinst(t) = phi * a(t) * S
+empRate(t) = clamp(100 * (1 - u0) * (1 - disp + reinst), 40, 100) // Employment rate (% of labor force)
+workHours(t) = clamp(40 * (1 - 0.35 * a(t) * (0.4 + 0.6 * R)), 20, 42) // Illustrative paid workweek (hrs)
+laborShare(t) = (1 - a(t)) ^ delta
+inc(t) = 100 * exp(0.012*t) * (1 + 0.35*0.60*a) * laborShare^0.5 * (1 + 0.25*R*a) * (1 + 0.10*S*a)
+gini(t) = clamp(0.488 + 0.10 * a(t) * (1 - 1.2 * R) - 0.02 * S * a(t), 0.25, 0.65)
+care(t) = clamp(100 + 15*a*(0.3 + 0.7*C)*(0.6 + 0.4*R) - 10*a*(1 - C), 60, 150)
+lonely(t) = clamp(50 + 25*a*(1-C) - 15*a*C + 0.6*(96 - empRate) - 0.5*(care - 100)*C, 10, 90)
+trust(t) = clamp(27 + 20*(H-0.5)*min(1,2a) + 15*R*a + 10*(C-0.5)*a - 12.5*a*(gini-0.488)/0.1, 5, 80)
+purpose(t) = 0.30*agency + 0.25*security + 0.25*connection + 0.20*meaning  (0–100 index)
+      </div>
+      <p style="margin-top:14px;"><strong>Starting values and context:</strong></p>
+      <ul>
+        <li><code>u0 = 0.04</code>: U.S. unemployment of 4.0% in November 2026 <a class="cite" href="https://www.bls.gov/news.release/archives/empsit_12042026.htm">(BLS, Dec 2026)</a>.</li>
+        <li><code>gini0 = 0.488</code>: U.S. household income inequality in 2024 <a class="cite" href="https://www.census.gov/newsroom/press-releases/2025/income-poverty-health-insurance-coverage.html">(U.S. Census Bureau, Sep 2025)</a>.</li>
+        <li><code>lonely0 = 50</code>: based on approximately half of U.S. adults reporting loneliness <a class="cite" href="https://www.hhs.gov/about/news/2023/05/03/new-surgeon-general-advisory-raises-alarm-about-devastating-impact-epidemic-loneliness-isolation-united-states.html">(U.S. Surgeon General, May 2023)</a>.</li>
+        <li><code>trust0 = 27</code>: based on 27% average confidence in major U.S. institutions <a class="cite" href="https://news.gallup.com/poll/712436/confidence-institutions-remains-near-time-low.aspx">(Gallup, Jul 2026)</a>.</li>
+        <li>Context for automation and reskilling: almost 40% of global employment exposed to AI <a class="cite" href="https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity">(IMF, Jan 2024)</a>; employers expect 170 million new and 92 million displaced jobs by 2030 <a class="cite" href="https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/">(WEF, Jan 2025)</a>.</li>
+        <li>Matrix axes: shared = 100 × (0.45 × R + 0.30 × S + 0.25 × C); agency = 100 × (0.7 × H + 0.3 × employment rate in 2045 / 96, with the latter capped at 1). A value of 50 or more places the point on the higher side of each axis.</li>
+      </ul>
+      
+      <p><strong>Sensitivity band:</strong> Shaded sage-gold band shows low-to-high parameter sensitivity (displacement &theta; 0.30–0.60, reinstatement &phi; 0.20–0.40, labor-share elasticity &delta; 0.30–0.70).</p>
+      <p><strong>Key limitations:</strong> Real societies experience regional divergence, unexpected policy shocks, cultural shifts, and technological plateaus that smooth equations cannot capture. Use this explorer to compare trade-offs—never as a guarantee.</p>
+    </div>
+  </details>
+<aside class="gs-optin" aria-label="Workbooks and free guide for women">
+<p class="kicker">For Women Navigating What's Next</p>
+<h3>Begin with a gentler step today.</h3>
+<p>Whether your days center on paid work, raising children, caring for someone you love, or volunteering, your sense of purpose belongs to you.</p>
+<div class="btn-row" style="justify-content:center;">
+<a class="btn btn-sm" href="/workbooks/starting-over/">Starting Over Workbook</a>
+<a class="btn btn-sm btn-sage" href="/workbooks/worthy/">Worthy Workbook</a>
+<a class="btn btn-sm btn-ghost" href="/love-letters/">Free Guide: Love Letters to Yourself</a>
+</div>
+</aside>
+</main>
+
+
+  <footer class="gs-footer">
+    <div class="wrap">
+      <p class="gs-footer-kintsugi">Inspired by <em>kintsugi</em> &mdash; the Japanese art of mending broken pottery with gold. You are not broken; you are being mended more beautifully.</p>
+      <nav class="gs-footer-links" aria-label="Footer links">
+        <a href="/the-human-season/">The Human Season</a>
+        <a href="/the-human-season/life-path.html">Life-Path Tree</a>
+        <a href="/the-human-season/scenarios.html">Scenarios Explorer</a>
+        <a href="/the-human-season/governance.html">Governance Explorer</a>
+        <a href="/healing/">Healing Articles</a>
+        <a href="/workbooks/">Workbooks</a>
+        <a href="/the-meaning-of-golden-seam.html">The Meaning of Golden Seam</a>
+        <a href="/samples.html">Free Samples</a>
+      </nav>
+      <p class="gs-footer-note">Created by Golden Seam Healing. Published by Golden Seam. All interactive tools and scenario models on this page are for reflection and educational exploration; they are illustrative, not forecasts or professional, legal, financial, or medical advice.</p>
+    </div>
+  </footer>
+<script src="purpose-common.js"></script>
+<script>
+(function () {
+  const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+  const YEARS = Array.from({ length: 19 }, (_, i) => 2027 + i);
+  const P = { kFast: 0.30, kSlow: 0.06, theta: 0.45, phi: 0.30, u0: 0.04, delta: 0.50, g: 0.012, beta: 0.35, prod: 0.60, gini0: 0.488, gamma: 0.10, lonely0: 50, trust0: 27, care0: 100 };
+  const P_LOW = { ...P, theta: 0.30, phi: 0.40, delta: 0.30, gamma: 0.06, kFast: 0.22 };
+  const P_HIGH = { ...P, theta: 0.60, phi: 0.20, delta: 0.70, gamma: 0.14, kFast: 0.38 };
+
+  const PRESETS = {
+    Abundance:    { speed: 60, tasks: 45, redist: 80, reskill: 80, control: 80, cohesion: 80 },
+    Hybrid:       { speed: 50, tasks: 40, redist: 35, reskill: 60, control: 75, cohesion: 50 },
+    Guardianship: { speed: 70, tasks: 55, redist: 75, reskill: 40, control: 25, cohesion: 55 },
+    Fracture:     { speed: 85, tasks: 60, redist: 10, reskill: 20, control: 35, cohesion: 20 },
+    Balanced:     { speed: 50, tasks: 40, redist: 50, reskill: 50, control: 50, cohesion: 50 }
+  };
+
+  const SLIDERS = [
+    { key: "speed",    label: "Pace of AI capability & adoption", lo: "Gradual", hi: "Rapid" },
+    { key: "tasks",    label: "Share of work tasks automated",    lo: "Narrow",  hi: "Widespread" },
+    { key: "redist",   label: "Policy safety net & shared gains", lo: "Minimal", hi: "Strong" },
+    { key: "reskill",  label: "Investment in reskilling & transition", lo: "Low", hi: "High" },
+    { key: "control",  label: "Human agency (vs. concentrated power)", lo: "Concentrated / automated", hi: "Broad human control" },
+    { key: "cohesion", label: "Community & social cohesion",      lo: "Fragmented", hi: "Deeply connected" }
+  ];
+
+  const SCEN_COPY = {
+    Abundance: {
+      desc: "Productivity gains are broadly shared through safety nets and reskilling while citizens retain strong human agency and vibrant community life.",
+      personal: "In an Abundance future, your biggest opportunity is choosing what to create and who to care for when routine work shrinks. Practice naming what gives your days depth beyond a paycheck.",
+      leader: "In an Abundance future, organizations compete on purpose, learning culture, and human craft. Reinvest AI productivity into shorter weeks, paid reskilling, and transparent governance."
+    },
+    Hybrid: {
+      desc: "Humans keep meaningful voice and many people adapt creatively, but uneven safety nets mean outcomes vary widely across households and regions.",
+      personal: "In a Hybrid future, personal clarity and the community ties you choose are your strongest buffer. Pair selective AI fluency with durable human skills—judgment, care, teaching, and local relationships.",
+      leader: "In a Hybrid future, your choices decide whether your team thrives or splits in two. Offer equitable training for every role—not only early adopters—and protect human review."
+    },
+    Guardianship: {
+      desc: "Strong redistribution cushions material needs, yet concentrated systems and lower human agency leave many people feeling managed rather than heard.",
+      personal: "In a Guardianship future, comfort can quietly replace agency. Protect spaces where your voice, craft, and civic participation remain genuinely yours.",
+      leader: "In a Guardianship future, efficiency is easy to buy and trust is easy to lose. Build participatory councils and clear opt-outs so people remain co-authors, not passive recipients."
+    },
+    Fracture: {
+      desc: "Rapid automation combined with weak safety nets, concentrated power, and frayed cohesion increases inequality and strains social trust.",
+      personal: "In a Fracture future, mutual aid, practical resilience, and close community circles become vital. Anchor yourself in real neighbors, portable human skills, and grounded calm.",
+      leader: "In a Fracture future, responsible leadership means refusing a race to the bottom: communicate honestly, fund dignified transitions, and invest visibly in local community stability."
+    }
+  };
+
+  const METRICS = [
+    { key: "purpose", label: "Purpose Index (0–100)", min: 0, max: 100, fmt: (v) => Math.round(v) + " / 100" },
+    { key: "empRate", label: "Employment Rate (%)", min: 55, max: 100, fmt: (v) => v.toFixed(1) + "%" },
+    { key: "workHours", label: "Illustrative Workweek (hrs)", min: 22, max: 42, fmt: (v) => v.toFixed(1) + " hrs" },
+    { key: "gini", label: "Inequality (Gini)", min: 0.35, max: 0.62, fmt: (v) => v.toFixed(3) },
+    { key: "inc", label: "Median Income Index", min: 70, max: 155, fmt: (v) => Math.round(v) },
+    { key: "lonely", label: "Adult Loneliness (%)", min: 15, max: 85, fmt: (v) => v.toFixed(1) + "%" },
+    { key: "trust", label: "Institutional Trust (%)", min: 5, max: 75, fmt: (v) => v.toFixed(1) + "%" }
+  ];
+
+  let state = { ...PRESETS.Hybrid };
+  let activeMetric = "purpose";
+  let lens = "personal";
+
+  function runScenario(s, p = P) {
+    const k = p.kSlow + (p.kFast - p.kSlow) * s.speed / 100;
+    const A = s.tasks / 100, R = s.redist / 100, S = s.reskill / 100, H = s.control / 100, C = s.cohesion / 100;
+    const rows = [];
+    for (const year of YEARS) {
+      const t = year - 2027;
+      const a = A * (1 - Math.exp(-k * t));
+      const disp = p.theta * a * (1 - 0.6 * S);
+      const reinst = p.phi * a * S;
+      const empRate = clamp(100 * (1 - p.u0) * (1 - disp + reinst), 40, 100);
+      const workHours = clamp(40 * (1 - 0.35 * a * (0.4 + 0.6 * R)), 20, 42);
+      const laborShare = Math.pow(1 - a, p.delta);
+      const inc = 100 * Math.exp(p.g * t) * (1 + p.beta * p.prod * a) * Math.pow(laborShare, 0.5) * (1 + 0.25 * R * a) * (1 + 0.10 * S * a);
+      const gini = clamp(p.gini0 + p.gamma * a * (1 - 1.2 * R) - 0.02 * S * a, 0.25, 0.65);
+      const care = clamp(p.care0 + 15 * a * (0.3 + 0.7 * C) * (0.6 + 0.4 * R) - 10 * a * (1 - C), 60, 150);
+      const lonely = clamp(p.lonely0 + 25 * a * (1 - C) - 15 * a * C + 0.6 * (96 - empRate) - 0.5 * (care - 100) * C, 10, 90);
+      const trust = clamp(p.trust0 + 20 * (H - 0.5) * Math.min(1, a * 2) + 15 * R * a + 10 * (C - 0.5) * a - 12.5 * a * (gini - p.gini0) / 0.1, 5, 80);
+      const w = Math.min(1, a * 2.5);
+      const agency = 100 * (0.6 * (0.5 + (H - 0.5) * w) + 0.4 * clamp(empRate / 96, 0, 1));
+      const security = clamp(50 + (inc - 100) * 0.8 - (gini - p.gini0) * 200, 0, 100);
+      const connection = clamp(100 - lonely, 0, 100) * 0.6 + clamp(care, 0, 150) / 1.5 * 0.4;
+      const meaning = clamp(60 + 20 * (C - 0.5) + 10 * (S - 0.5) * w, 0, 100);
+      const purpose = clamp(0.30 * agency + 0.25 * security + 0.25 * connection + 0.20 * meaning, 0, 100);
+      rows.push({ year, a, empRate, workHours, inc, gini, care, lonely, trust, purpose });
+    }
+    const shared = 100 * (0.45 * R + 0.30 * S + 0.25 * C);
+    const last = rows[rows.length - 1];
+    const agencyAxis = 100 * (0.7 * H + 0.3 * clamp(last.empRate / 96, 0, 1));
+    let scen;
+    if (shared >= 50 && agencyAxis >= 50) scen = "Abundance";
+    else if (shared < 50 && agencyAxis >= 50) scen = "Hybrid";
+    else if (shared >= 50 && agencyAxis < 50) scen = "Guardianship";
+    else scen = "Fracture";
+    return { rows, shared, agencyAxis, scen };
+  }
+
+  function computeLikelihoods(shared, agencyAxis) {
+    const centers = { Abundance: [75, 75], Hybrid: [25, 75], Guardianship: [75, 25], Fracture: [25, 25] };
+    const weights = {};
+    let sum = 0;
+    for (const [name, [cx, cy]] of Object.entries(centers)) {
+      const dist = Math.hypot(shared - cx, agencyAxis - cy);
+      const w = Math.exp(-dist / 26);
+      weights[name] = w;
+      sum += w;
+    }
+    const pcts = {};
+    for (const k of Object.keys(weights)) pcts[k] = Math.round((weights[k] / sum) * 100);
+    return pcts;
+  }
+
+  function buildSliders() {
+    const host = document.getElementById("sliders-container");
+    host.innerHTML = SLIDERS.map((sl) =>
+      '<div class="slider-item">' +
+        '<label class="slider-head" for="sl-' + sl.key + '">' +
+          '<span>' + sl.label + '</span>' +
+          '<span class="slider-val" id="val-' + sl.key + '">' + state[sl.key] + '</span>' +
+        '</label>' +
+        '<input type="range" id="sl-' + sl.key + '" min="0" max="100" step="1" value="' + state[sl.key] + '">' +
+        '<div class="slider-hint"><span>' + sl.lo + '</span><span>' + sl.hi + '</span></div>' +
+      '</div>'
+    ).join("");
+    SLIDERS.forEach((sl) => {
+      document.getElementById("sl-" + sl.key).addEventListener("input", (e) => {
+        state[sl.key] = Number(e.target.value);
+        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("is-active"));
+        renderAll();
+      });
+    });
+  }
+
+  function buildMetricTabs() {
+    const host = document.getElementById("metric-tabs");
+    host.innerHTML = METRICS.map((m) =>
+      '<button type="button" class="metric-tab ' + (m.key === activeMetric ? 'is-active' : '') + '" data-metric="' + m.key + '">' + m.label.split(" (")[0] + '</button>'
+    ).join("");
+    host.querySelectorAll(".metric-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeMetric = btn.getAttribute("data-metric");
+        host.querySelectorAll(".metric-tab").forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderAll();
+      });
+    });
+  }
+
+  function renderChart(res, lo, hi) {
+    const m = METRICS.find((x) => x.key === activeMetric) || METRICS[0];
+    document.getElementById("chart-heading").textContent = m.label + " (Illustrative)";
+    const svg = document.getElementById("trajectory-svg");
+    document.getElementById("chart-source").innerHTML = ({"purpose": "Model-defined index; no single statistical source.", "empRate": "Starting employment is derived from 4.0% U.S. unemployment in November 2026 <a class=\"cite\" href=\"https://www.bls.gov/news.release/archives/empsit_12042026.htm\">(BLS, Dec 2026)</a>.", "workHours": "Starting value: a 40-hour paid workweek, assumed for the model.", "gini": "Starting value: 0.488, U.S. household income in 2024 <a class=\"cite\" href=\"https://www.census.gov/newsroom/press-releases/2025/income-poverty-health-insurance-coverage.html\">(U.S. Census Bureau, Sep 2025)</a>.", "inc": "Starting value: 100, a model-defined index.", "lonely": "Starting value: 50%, based on approximately half of U.S. adults <a class=\"cite\" href=\"https://www.hhs.gov/about/news/2023/05/03/new-surgeon-general-advisory-raises-alarm-about-devastating-impact-epidemic-loneliness-isolation-united-states.html\">(U.S. Surgeon General, May 2023)</a>.", "trust": "Starting value: 27% confidence in major U.S. institutions <a class=\"cite\" href=\"https://news.gallup.com/poll/712436/confidence-institutions-remains-near-time-low.aspx\">(Gallup, Jul 2026)</a>."})[m.key];
+    const padL = 48, padR = 16, padT = 18, padB = 30, W = 520, H = 230;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+
+    const xOf = (i) => padL + (i / (YEARS.length - 1)) * plotW;
+    const yOf = (v) => padT + plotH - ((clamp(v, m.min, m.max) - m.min) / (m.max - m.min)) * plotH;
+
+    const mainPts = res.rows.map((r, i) => xOf(i).toFixed(1) + "," + yOf(r[m.key]).toFixed(1)).join(" ");
+    const upperPts = res.rows.map((_, i) => xOf(i).toFixed(1) + "," + yOf(Math.max(lo.rows[i][m.key], hi.rows[i][m.key])).toFixed(1));
+    const lowerPts = res.rows.map((_, i) => xOf(i).toFixed(1) + "," + yOf(Math.min(lo.rows[i][m.key], hi.rows[i][m.key])).toFixed(1)).reverse();
+    const bandPath = "M " + upperPts.join(" L ") + " L " + lowerPts.join(" L ") + " Z";
+
+    const yTicks = [m.min, (m.min + m.max) / 2, m.max];
+    const xTicks = [0, 3, 8, 13, 18]; // 2027, 2030, 2035, 2040, 2045
+
+    svg.innerHTML =
+      yTicks.map((tv) => {
+        const y = yOf(tv).toFixed(1);
+        const lbl = m.key === "gini" ? tv.toFixed(2) : Math.round(tv);
+        return '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="rgba(125,98,54,0.16)"/>' +
+               '<text x="' + (padL - 8) + '" y="' + (Number(y) + 4) + '" text-anchor="end" font-family="Jost, sans-serif" font-size="10.5" fill="#756f66">' + lbl + '</text>';
+      }).join("") +
+      xTicks.map((idx) => {
+        const x = xOf(idx).toFixed(1);
+        return '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" fill="#57534c">' + YEARS[idx] + '</text>';
+      }).join("") +
+      '<path d="' + bandPath + '" fill="rgba(201,168,106,0.24)"/>' +
+      '<polyline points="' + mainPts + '" fill="none" stroke="#7d6236" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      [0, 3, 8, 18].map((idx) => {
+        const r = res.rows[idx];
+        return '<circle cx="' + xOf(idx).toFixed(1) + '" cy="' + yOf(r[m.key]).toFixed(1) + '" r="4.5" fill="#b08d3e" stroke="#fbf8f1" stroke-width="1.8"/>';
+      }).join("");
+  }
+
+  function renderAll() {
+    SLIDERS.forEach((sl) => {
+      const inp = document.getElementById("sl-" + sl.key);
+      const val = document.getElementById("val-" + sl.key);
+      if (inp) inp.value = String(state[sl.key]);
+      if (val) val.textContent = String(state[sl.key]);
+    });
+
+    const res = runScenario(state, P);
+    const lo = runScenario(state, P_LOW);
+    const hi = runScenario(state, P_HIGH);
+
+    document.getElementById("active-scen-title").textContent = res.scen;
+    document.getElementById("active-scen-axes").textContent = "Shared Gains " + Math.round(res.shared) + " · Human Agency " + Math.round(res.agencyAxis);
+    document.getElementById("active-scen-desc").textContent = SCEN_COPY[res.scen].desc;
+
+    // Update 2x2 matrix pin (x: 64..488, y: 288..24)
+    const pinX = 64 + (clamp(res.shared, 0, 100) / 100) * 424;
+    const pinY = 288 - (clamp(res.agencyAxis, 0, 100) / 100) * 264;
+    document.getElementById("matrix-pin").setAttribute("cx", pinX.toFixed(1));
+    document.getElementById("matrix-pin").setAttribute("cy", pinY.toFixed(1));
+    document.getElementById("matrix-halo").setAttribute("cx", pinX.toFixed(1));
+    document.getElementById("matrix-halo").setAttribute("cy", pinY.toFixed(1));
+
+    // Highlight active gallery card
+    document.querySelectorAll(".scen-card").forEach((c) => {
+      c.classList.toggle("is-selected", c.getAttribute("data-preset") === res.scen);
+    });
+
+    // Illustrative scenario proximity chips
+    const pcts = computeLikelihoods(res.shared, res.agencyAxis);
+    document.getElementById("likelihood-row").innerHTML = ["Abundance", "Hybrid", "Guardianship", "Fracture"].map((n) =>
+      '<div class="lik-chip ' + (n === res.scen ? 'is-top' : '') + '">' +
+        '<span class="lik-name">' + n + '</span>' +
+        '<span class="lik-pct">' + pcts[n] + '%</span>' +
+      '</div>'
+    ).join("");
+
+    // 2027 / 2030 / 2035 / 2045 indicators table
+    const ROW_CITES = {"0": "<a class=\"cite\" href=\"https://www.bls.gov/news.release/archives/empsit_12042026.htm\">(BLS, Dec 2026)</a>", "2": "<a class=\"cite\" href=\"https://www.census.gov/newsroom/press-releases/2025/income-poverty-health-insurance-coverage.html\">(U.S. Census Bureau, Sep 2025)</a>", "4": "<a class=\"cite\" href=\"https://news.gallup.com/poll/712436/confidence-institutions-remains-near-time-low.aspx\">(Gallup, Jul 2026)</a>"};
+    const r27 = res.rows[0], r30 = res.rows[3], r35 = res.rows[8], r45 = res.rows[18];
+    const rowsHtml = [
+      ["Employment Rate (%)", r27.empRate.toFixed(1) + "%", r30.empRate.toFixed(1) + "%", r35.empRate.toFixed(1) + "%", r45.empRate.toFixed(1) + "%"],
+      ["Paid Workweek (hrs, ill.)", r27.workHours.toFixed(1), r30.workHours.toFixed(1), r35.workHours.toFixed(1), r45.workHours.toFixed(1)],
+      ["Inequality (Gini)", r27.gini.toFixed(3), r30.gini.toFixed(3), r35.gini.toFixed(3), r45.gini.toFixed(3)],
+      ["Purpose / Meaning (0–100)", Math.round(r27.purpose), Math.round(r30.purpose), Math.round(r35.purpose), Math.round(r45.purpose)],
+      ["Institutional Trust (%)", r27.trust.toFixed(1) + "%", r30.trust.toFixed(1) + "%", r35.trust.toFixed(1) + "%", r45.trust.toFixed(1) + "%"]
+    ].map((cols, i) => "<tr>" + cols.map((cell, j) => "<td>" + cell + (j === 1 && ROW_CITES[i] ? '<br><small>' + ROW_CITES[i] + '</small>' : '') + "</td>").join("") + "</tr>").join("");
+    document.getElementById("horizon-tbody").innerHTML = rowsHtml;
+
+    // Lens takeaway
+    const isLeader = lens === "leader";
+    document.getElementById("lens-kicker").textContent = isLeader ? "Team & Organization Lens · " + res.scen : "Personal Lens · " + res.scen;
+    document.getElementById("lens-heading").textContent = isLeader ? "Leading people wisely in " + res.scen : "Living with intention in " + res.scen;
+    document.getElementById("lens-body").textContent = isLeader ? SCEN_COPY[res.scen].leader : SCEN_COPY[res.scen].personal;
+
+    renderChart(res, lo, hi);
+  }
+
+  function applyPreset(name) {
+    if (!PRESETS[name]) return;
+    state = { ...PRESETS[name] };
+    document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-preset") === name));
+    renderAll();
+  }
+
+  document.querySelectorAll(".preset-btn, .scen-card").forEach((el) => {
+    el.addEventListener("click", () => applyPreset(el.getAttribute("data-preset")));
+  });
+
+  const btnP = document.getElementById("lens-personal");
+  const btnL = document.getElementById("lens-leader");
+  btnP.addEventListener("click", () => {
+    lens = "personal";
+    btnP.classList.add("is-active"); btnP.setAttribute("aria-pressed", "true");
+    btnL.classList.remove("is-active"); btnL.setAttribute("aria-pressed", "false");
+    renderAll();
+  });
+  btnL.addEventListener("click", () => {
+    lens = "leader";
+    btnL.classList.add("is-active"); btnL.setAttribute("aria-pressed", "true");
+    btnP.classList.remove("is-active"); btnP.setAttribute("aria-pressed", "false");
+    renderAll();
+  });
+
+  buildSliders();
+  buildMetricTabs();
+  renderAll();
+})();
+</script>
+</body>
+</html>
