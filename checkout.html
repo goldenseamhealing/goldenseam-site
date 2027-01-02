@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | Golden Seam</title>
+  <meta name="description" content="Secure checkout for Golden Seam books. eBooks are delivered by email; paperbacks are printed on demand.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:site_name" content="Golden Seam">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Checkout | Golden Seam">
+  <meta property="og:description" content="Secure checkout for Golden Seam books. eBooks are delivered by email; paperbacks are printed on demand.">
+  <meta property="og:url" content="https://goldenseamhealing.com/checkout.html">
+  <meta property="og:image" content="https://goldenseamhealing.com/images/marketing/og-home.jpg?v=20261231a">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Checkout | Golden Seam">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Checkout | Golden Seam">
+  <meta name="twitter:description" content="Secure checkout for Golden Seam books. eBooks are delivered by email; paperbacks are printed on demand.">
+  <meta name="twitter:image" content="https://goldenseamhealing.com/images/marketing/og-home.jpg?v=20261231a">
+  <meta name="twitter:image:alt" content="Checkout | Golden Seam">
+  <meta name="theme-color" content="#f8f3ea">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Great+Vibes&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=zen20261229">
+  <link rel="stylesheet" href="/css/tagline.css?v=20261229">
+  <link rel="stylesheet" href="/css/workbooks-prominent.css?v=20261229">
+<!-- GS_GC_STYLE_START --><style>
+.gc-box{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:14px 0 6px}
+.gc-box label{flex:1 1 220px;margin:0}
+.gc-fields{margin:16px 0;padding:16px 18px;border:1px solid rgba(176,141,62,.35);border-radius:10px;background:rgba(248,243,234,.55)}
+.gc-fields textarea{width:100%;min-height:68px;padding:10px 12px;border:1px solid rgba(51,39,31,.22);border-radius:6px;font:inherit;background:#fff}
+.gc-line{color:#7d6236;font-weight:500}
+.gc-order-result{margin:24px 0;padding:20px 22px;border:1px solid rgba(176,141,62,.38);border-radius:12px;background:#fffdf9}
+.gc-issued-card{padding:14px 0;border-top:1px solid rgba(176,141,62,.2)}
+.gc-issued-card:first-of-type{border-top:0;padding-top:4px}
+.gc-issued-code code{font-size:1.05em;padding:4px 10px;background:#f5ede0;border-radius:4px;letter-spacing:.04em}
+.gc-copy-btn{padding:5px 12px;font-size:13px;margin-left:8px}
+.gc-issued-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.gc-redemption-note{margin-top:14px;padding:10px 14px;background:#f8f3ea;border-radius:8px}
+</style><!-- GS_GC_STYLE_END -->
+<!--gsmm:add--><link rel="stylesheet" href="/css/mobile-menu.css?v=a9c6539b2a" media="screen">
+<!--/gsmm:add--></head>
+<body>
+  <header class="topbar gsmm-header">
+    <div class="gs-brand-stack"><a class="brand" href="/" aria-label="Golden Seam home"><img class="brand-logo" src="/images/golden-seam-logo.svg?v=zen20261229" alt="Golden Seam" width="215" height="38"></a><p class="gs-header-tagline">You are not broken; you are being mended more beautifully.</p></div>
+    <nav class="nav" id="gsmm-nav" data-gsmm-assigned="1">
+      <a class="wbp-nav" href="workbooks/">Workbooks</a>
+      <a href="shop.html">Books</a>
+      <a href="samples.html">Free Samples</a>
+      <a href="bundles.html">Bundles</a>
+      <a href="journal.html">Journal</a>
+      <a href="healing/">Healing &amp; Growth</a>
+      <a class="gf-nav" href="gifts/">Gifts</a>
+      <a class="cart-link" href="cart.html">Cart <b data-cart-count>0</b></a>
+    </nav>
+  <!--gsmm:add--><button class="gsmm-only gsmm-toggle" type="button" aria-expanded="false" aria-controls="gsmm-nav"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><script src="/js/mobile-menu.js?v=3de09e0b94"></script><!--/gsmm:add--></header>
+  <main class="page wrap"><div class="page-plate"><p class="kicker">United States · 18+</p><h1>Checkout</h1><p class="sub">eBooks arrive by email as EPUB files, with simple 1-minute Kindle &amp; Apple Books instructions. Guided workbook PDFs also arrive by email, as download links that stay valid for 14 days. The Rebuilding in Gold course bundle arrives by email as a ZIP download. Printed books are made after payment and shipped in the United States.</p><div id="cart-list"></div><div class="order-sum"><div>Subtotal <span id="cart-subtotal">$0.00</span></div><div class="promo-line" id="promo-row" hidden>Promo <span id="promo-amount">-$10.00 (HOUSE10)</span></div><div class="promo-line gc-line" id="gc-row" hidden>Gift card <span id="gc-amount">-$0.00</span></div><div>Shipping <span id="cart-ship">$0.00</span></div><div>Total <span id="cart-total">$0.00</span></div></div><form id="pay-form"><div class="promo-box"><label>Promo code (optional)<input id="promo" name="promo" autocomplete="off" placeholder="HOUSE10"></label><button class="cta look" type="button" id="promo-apply">Apply</button></div><p class="promo-note" id="promo-note" role="status" aria-live="polite" hidden></p><div class="gc-box" id="gc-box"><label>Gift card code (optional)<input id="gift-card-code" name="gift_card" autocomplete="off" placeholder="GS-XXXX-XXXX-XXXX"></label><button class="cta look" type="button" id="gc-apply">Apply Gift Card</button><button class="cta look" type="button" id="gc-remove" hidden>Remove</button></div><p class="promo-note" id="gc-note" role="status" aria-live="polite" hidden></p><label>Email<input type="email" id="email" required autocomplete="email"></label><label class="check"><input type="checkbox" id="adult" required> I am 18 or older.</label><div id="gift-fields" class="gc-fields" hidden><p class="kicker">Gift card details</p><label>Your name (shown as &ldquo;From &hellip;&rdquo; on the card)<input type="text" id="gift-sender" maxlength="80" autocomplete="name" placeholder="Your name"></label><label>Recipient name (optional)<input type="text" id="gift-recipient-name" maxlength="80" placeholder="Optional"></label><label>Recipient email (optional &mdash; leave blank to send the card to yourself)<input type="email" id="gift-recipient-email" placeholder="recipient@example.com"></label><label>Personal note (optional, max 200 characters)<textarea id="gift-message" maxlength="200" placeholder="Add a short note to include in the gift email"></textarea></label></div><div id="ship-fields" hidden><p class="kicker">Ship to</p><label>Full name<input id="name" autocomplete="name"></label><label>Street<input id="street1" autocomplete="address-line1"></label><div class="ship-grid"><label>City<input id="city" autocomplete="address-level2"></label><label>State<input id="state_code" maxlength="2" placeholder="NY" autocomplete="address-level1"></label><label>ZIP<input id="postcode" autocomplete="postal-code"></label><label>Phone<input id="phone_number" autocomplete="tel"></label></div></div><button class="cta full" type="button" id="btn-stripe">Pay with card, Apple Pay, or Google Pay</button><!-- PayPal hidden for now: <button class="cta look full" type="button" id="btn-paypal">Pay with PayPal</button> --><p id="pay-error" class="pay-error" hidden></p><p class="note">Cards, Apple Pay, and Google Pay run through Stripe. No card number is kept on this site. Printed books are made to order after payment.</p></form></div></main>
+  <footer class="foot">
+    <form class="letter" id="letter">
+      <p class="kicker">Newsletter</p>
+      <p class="letter-title">A letter, when a new room opens.</p>
+      <p class="note newsletter-guide">Tell us where to send your free Reader's Guide to <em>The House</em>: a gentle map that matches each novel to your mood, with discussion questions for you or your book club. Unsubscribe anytime.</p>
+      <label>Email address <input type="email" name="email" required placeholder="Email address"></label>
+      <button class="cta" type="submit">Join</button>
+      <p class="note" id="letter-note">Rare letters. No noise.</p>
+    </form>
+    <p class="foot-kintsugi">Inspired by <em>kintsugi</em> &mdash; the Japanese art of mending broken pottery with gold. You are not broken; you are being mended more beautifully.</p>
+    <div class="foot-row">
+      <p>&copy; 2026 Golden Seam · Published by Golden Seam · A Spiritual Journey · Paperbacks shipped to your door · eBooks by email · 18+</p>
+      <nav>
+        <a href="journal.html">Journal</a>
+        <a href="healing/">Healing &amp; Growth</a>
+        <a href="workbooks/">Workbooks</a> &middot; <a href="gifts/">Gifts</a>
+        <a href="samples.html">Free Samples</a>
+        <a href="delivery.html">Delivery</a>
+        <a href="shop.html">All series</a>
+        <a href="/#imprint">Imprint</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+    <p class="book-note foot-disclosure" style="margin-top:14px;font-size:14px;">All books are works of fiction published under pen names by Golden Seam, created with human editorial direction and AI assistance. <a href="about.html" style="color:var(--gold);border-bottom:1px solid rgba(201,168,106,.45);">About &amp; Editorial Note</a></p>
+  </footer>
+  <script src="js/shop.js?v=20261231a"></script>
+  <script src="js/gs-measure.js?v=20261231m" defer></script>
+</body>
+</html>
