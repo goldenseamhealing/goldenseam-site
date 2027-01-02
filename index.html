@@ -495,10 +495,46 @@
 <link rel="stylesheet" href="/css/gs-curiosity.css?v=20261231-2">
 <script src="/js/gs-curiosity.js?v=20261231-2" defer></script>
 <!--/gs-curiosity:assets-->
+<style id="seo-2027-01-home">
+  .gs-free-guide { margin: 18px 0 0; text-align: center; }
+  .gs-free-guide-btn { display: inline-block; }
+  .gs-free-guide-sub { margin: 8px 0 0; font-family: var(--sans, Jost, sans-serif); font-size: 13px; letter-spacing: .04em; color: #6b6459; }
+  body main .wbp-for { margin: -4px 0 8px; font-family: var(--serif, "Cormorant Garamond", Georgia, serif); font-style: italic; font-size: 16px; line-height: 1.35; color: #6f5a33; }
+  body main .wbp-fact { margin: 0 0 12px; font-family: var(--sans, Jost, sans-serif); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #6b7a5e; }
+  .gs-more-rooms { text-align: center; }
+  .gs-more-rooms a { color: var(--gold, #b08d3e); border-bottom: 1px solid rgba(201,168,106,.45); }
+  .foot-kintsugi a { color: inherit; border-bottom: 1px solid rgba(201,168,106,.45); }
+  @media (max-width: 640px) {
+    body main .hero.wbp-home-hero .gs-free-guide { order: 0; position: relative; z-index: 2; width: calc(100% - 36px); margin: 0 18px 16px; }
+    body main .hero.wbp-home-hero .gs-free-guide .cta { display: inline-block; }
+    body main .wbp-for { font-size: 16px; }
+    body main .wbp-fact { font-size: 14px; letter-spacing: .04em; }
+    .gs-free-guide-sub { font-size: 12px; }
+  }
+  @media (max-width: 600px) {
+    body main #guided-workbooks .wbp-grid { display: grid; grid-template-columns: minmax(0, 1fr) !important; gap: 24px; }
+    body main #guided-workbooks .wbp-card { width: 100%; min-width: 0; grid-column: 1; box-sizing: border-box; }
+    body main #guided-workbooks .wbp-cover { padding: 20px 16px; }
+    body main #guided-workbooks .wbp-cover img { width: 180px; max-width: 100%; }
+    body main #guided-workbooks .wbp-card-body { padding: 20px 18px; }
+    body main #guided-workbooks .wbp-card h3 { font-size: 28px; min-height: 0; }
+    body main #guided-workbooks .wbp-desc { font-size: 16px; line-height: 1.55; }
+    body main #guided-workbooks .wbp-for { font-size: 18px; line-height: 1.4; }
+    body main #guided-workbooks .wbp-fact { font-size: 14px; line-height: 1.5; letter-spacing: .02em; color: #56634b; }
+    body main #guided-workbooks .wbp-price { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; font-size: 15px; line-height: 1.5; }
+    body main #guided-workbooks .wbp-price span { font-size: 15px; }
+    body main #guided-workbooks .wbp-paperback { display: inline; }
+    body main #guided-workbooks .wbp-actions { grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
+    body main #guided-workbooks .wbp-btn { font-size: 14px; min-height: 44px; padding: 10px 8px; }
+  }
+  @media (max-width: 350px) {
+    body main #guided-workbooks .wbp-actions { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
 </head>
 <body>
   <header class="topbar gsmm-header gsmm-home">
-    <div class="gs-brand-stack"><a class="brand" href="/" aria-label="Golden Seam home"><img class="brand-logo" src="/images/golden-seam-logo.svg?v=zen20261229" alt="Golden Seam" width="215" height="38"></a><p class="gs-header-tagline">You are not broken; you are being mended more beautifully.</p></div>
+    <div class="gs-brand-stack"><a class="brand" href="/" aria-label="Golden Seam home"><img class="brand-logo" src="/images/golden-seam-logo.svg?v=zen20261229" alt="Golden Seam" width="215" height="38"></a></div>
     <nav class="nav" id="gsmm-nav" data-gsmm-assigned="1">
       <a class="wbp-nav" href="workbooks/">Workbooks</a>
       <a href="shop.html">Books</a>
@@ -512,13 +548,18 @@
   <!--gsmm:add--><button class="gsmm-only gsmm-toggle" type="button" aria-expanded="false" aria-controls="gsmm-nav"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><script src="/js/mobile-menu.js?v=3de09e0b94"></script><!--/gsmm:add--></header>
   <main>
       <section class="hero wrap wbp-home-hero"><!--gsmm:add--><figure class="gsmm-only gsmm-art"><picture><source media="(max-width: 640px)" type="image/avif" srcset="/images/mobile/site-novels-480.avif?v=9668f234cb 480w, /images/mobile/site-novels-960.avif?v=a605b6743d 960w, /images/mobile/site-novels-1440.avif?v=8a41ce938c 1440w" sizes="calc(100vw + 50px)"><source media="(max-width: 640px)" type="image/webp" srcset="/images/mobile/site-novels-480.webp?v=3b45f591db 480w, /images/mobile/site-novels-960.webp?v=d4f36b06f8 960w, /images/mobile/site-novels-1440.webp?v=fb54cbb112 1440w" sizes="calc(100vw + 50px)"><img class="gsmm-main" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Woman beside a plum blossom branch" width="1440" height="1080" loading="eager" fetchpriority="high" decoding="async"></picture></figure><!--/gsmm:add-->
-        <p class="kicker">GOLDEN SEAM &middot; HEALING, WORKBOOKS &amp; SPIRITUAL FICTION</p>
-        <h1>Mended in Gold: Healing Guides, Workbooks &amp; Literary Fiction for Women</h1>
+        <p class="kicker">GOLDEN SEAM &middot; HEALING &amp; GROWTH FOR WOMEN</p>
+        <h1>Healing Guides &amp; Guided Workbooks for Women</h1>
         <p class="gs-hero-tagline">You are not broken; you are being mended more beautifully.</p>
-        <p class="lead">Golden Seam is a quiet home for women rebuilding from the inside out &mdash; bringing together compassionate healing articles, illustrated guided workbooks, a worldwide retreat guide, and <em>The House</em>, ten standalone spiritual literary novels (18+).</p>
-        <div class="hero-actions" style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:22px;">
+        <div class="gs-free-guide">
+          <a class="cta gs-free-guide-btn" href="/love-letters/">Free guide: Love Letters to Yourself</a>
+          <p class="gs-free-guide-sub">Four weeks of gentle letter prompts &middot; printable PDF &middot; no sign-up</p>
+        </div>
+        <p class="lead">Golden Seam is a quiet home for women rebuilding from the inside out, with compassionate healing articles and illustrated guided workbooks for grief, starting over, self-worth, and coming home to yourself.</p>
+        
+        <div class="hero-actions" style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:18px;">
           <a class="cta wbp-hero-primary" href="#guided-workbooks">Explore the Workbooks</a>
-          <a class="cta look" href="samples.html">Read Free Novel Samples</a>
+          <a class="cta look" href="healing/">Read Healing Articles</a>
         </div>
 <!--gs-curiosity:hero-->
 <section class="gcu gcu-hero gcu-inhero" id="gcu-hero" data-gcu="rotate" aria-label="A question for women to reflect on" aria-roledescription="carousel">
@@ -596,7 +637,6 @@
         <p>The mended seams remain visible, honoring the history of each piece.</p>
         <p>If you are healing from loss or a major change, these seams can remind you that every part of what you've lived through belongs to your story.</p>
       </div>
-      <p class="gs-kg-tag">You are not broken; you are being mended more beautifully.</p>
       <a class="gs-kg-btn" href="/the-meaning-of-golden-seam.html">Read the story behind our name <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -614,9 +654,11 @@
           <div class="wbp-card-body">
             <h3><a href="workbooks/starting-over/">Starting Over</a></h3>
             <p class="wbp-desc">Find your footing again after divorce, a breakup, or a major life change.</p>
+              <p class="wbp-for">For when a marriage, relationship, or life chapter has ended</p>
+              <p class="wbp-fact">7 guided chapters &middot; 72 pages</p>
             <p class="wbp-price"><span><strong>$8.99</strong> PDF</span><span class="wbp-paperback">Paperback $16.99</span></p>
             <div class="wbp-actions">
-              <a class="wbp-btn wbp-secondary" href="workbooks/starting-over/" aria-label="View Starting Over">View</a>
+              <a class="wbp-btn wbp-secondary" href="workbooks/starting-over/#look-inside" aria-label="Look inside Starting Over: sample pages">Look inside</a>
               <button class="wbp-btn" type="button" data-add="wb-starting-over" data-label="Add PDF to cart" aria-label="Add Starting Over PDF to cart for $8.99">Add PDF to cart</button>
             </div>
           </div>
@@ -625,9 +667,11 @@
           <div class="wbp-card-body">
             <h3><a href="workbooks/worthy/">Worthy</a></h3>
             <p class="wbp-desc">Question the harshest story about yourself and rebuild a steadier sense of your worth.</p>
+              <p class="wbp-for">For when criticism, rejection, or years of putting others first have worn you down</p>
+              <p class="wbp-fact">8 guided chapters &middot; 70 pages</p>
             <p class="wbp-price"><span><strong>$8.99</strong> PDF</span><span class="wbp-paperback">Paperback $16.99</span></p>
             <div class="wbp-actions">
-              <a class="wbp-btn wbp-secondary" href="workbooks/worthy/" aria-label="View Worthy">View</a>
+              <a class="wbp-btn wbp-secondary" href="workbooks/worthy/#look-inside" aria-label="Look inside Worthy: sample pages">Look inside</a>
               <button class="wbp-btn" type="button" data-add="wb-worthy" data-label="Add PDF to cart" aria-label="Add Worthy PDF to cart for $8.99">Add PDF to cart</button>
             </div>
           </div>
@@ -636,9 +680,11 @@
           <div class="wbp-card-body">
             <h3><a href="workbooks/through-grief/">Through Grief</a></h3>
             <p class="wbp-desc">A tender companion for living with loss and making space for hope.</p>
+              <p class="wbp-for">For when you are grieving a person, a marriage, or a faith that has changed</p>
+              <p class="wbp-fact">8 guided chapters &middot; 72 pages</p>
             <p class="wbp-price"><span><strong>$8.99</strong> PDF</span><span class="wbp-paperback">Paperback $16.99</span></p>
             <div class="wbp-actions">
-              <a class="wbp-btn wbp-secondary" href="workbooks/through-grief/" aria-label="View Through Grief">View</a>
+              <a class="wbp-btn wbp-secondary" href="workbooks/through-grief/#look-inside" aria-label="Look inside Through Grief: sample pages">Look inside</a>
               <button class="wbp-btn" type="button" data-add="wb-through-grief" data-label="Add PDF to cart" aria-label="Add Through Grief PDF to cart for $8.99">Add PDF to cart</button>
             </div>
           </div>
@@ -647,9 +693,11 @@
           <div class="wbp-card-body">
             <h3><a href="workbooks/the-girl-you-were/">The Girl You Were</a></h3>
             <p class="wbp-desc">Meet your younger self with kindness and welcome back joy.</p>
+              <p class="wbp-for">For when old childhood messages still shape how you see yourself</p>
+              <p class="wbp-fact">8 guided chapters &middot; 78 pages</p>
             <p class="wbp-price"><span><strong>$8.99</strong> PDF</span><span class="wbp-paperback">Paperback $16.99</span></p>
             <div class="wbp-actions">
-              <a class="wbp-btn wbp-secondary" href="workbooks/the-girl-you-were/" aria-label="View The Girl You Were">View</a>
+              <a class="wbp-btn wbp-secondary" href="workbooks/the-girl-you-were/#look-inside" aria-label="Look inside The Girl You Were: sample pages">Look inside</a>
               <button class="wbp-btn" type="button" data-add="wb-the-girl-you-were" data-label="Add PDF to cart" aria-label="Add The Girl You Were PDF to cart for $8.99">Add PDF to cart</button>
             </div>
           </div>
@@ -658,9 +706,11 @@
           <div class="wbp-card-body">
             <h3><a href="workbooks/awakening/">Awakening</a></h3>
             <p class="wbp-desc">Listen to the quiet stirrings within and turn insight into everyday choices.</p>
+              <p class="wbp-for">For when life looks full from the outside but feels restless within</p>
+              <p class="wbp-fact">8 guided chapters &middot; 74 pages</p>
             <p class="wbp-price"><span><strong>$8.99</strong> PDF</span><span class="wbp-paperback">Paperback $16.99</span></p>
             <div class="wbp-actions">
-              <a class="wbp-btn wbp-secondary" href="workbooks/awakening/" aria-label="View Awakening">View</a>
+              <a class="wbp-btn wbp-secondary" href="workbooks/awakening/#look-inside" aria-label="Look inside Awakening: sample pages">Look inside</a>
               <button class="wbp-btn" type="button" data-add="wb-awakening" data-label="Add PDF to cart" aria-label="Add Awakening PDF to cart for $8.99">Add PDF to cart</button>
             </div>
           </div>
@@ -669,9 +719,11 @@
           <div class="wbp-card-body">
             <h3><a href="workbooks/coming-home-to-your-body/">Coming Home to Your Body</a></h3>
             <p class="wbp-desc">Reconnect with your body through kind attention, rest, and self-respect.</p>
+              <p class="wbp-for">For when you have been living from the neck up and postponing rest</p>
+              <p class="wbp-fact">8 guided chapters &middot; 74 pages</p>
             <p class="wbp-price"><span><strong>$8.99</strong> PDF</span><span class="wbp-paperback">Paperback $16.99</span></p>
             <div class="wbp-actions">
-              <a class="wbp-btn wbp-secondary" href="workbooks/coming-home-to-your-body/" aria-label="View Coming Home to Your Body">View</a>
+              <a class="wbp-btn wbp-secondary" href="workbooks/coming-home-to-your-body/#look-inside" aria-label="Look inside Coming Home to Your Body: sample pages">Look inside</a>
               <button class="wbp-btn" type="button" data-add="wb-coming-home-to-your-body" data-label="Add PDF to cart" aria-label="Add Coming Home to Your Body PDF to cart for $8.99">Add PDF to cart</button>
             </div>
           </div>
@@ -695,8 +747,7 @@
     <section class="hero wrap wbp-lower" aria-label="The meaning of Golden Seam and more to explore">
 <div class="kintsugi-teaser gsmm-illustrated"><!--gsmm:add--><picture class="gsmm-only gsmm-spot" aria-hidden="true"><source media="(max-width: 640px)" type="image/webp" data-gsmm-srcset="/images/mobile/spot-kintsugi-bowl-160.webp?v=d73e500a0b 160w, /images/mobile/spot-kintsugi-bowl-320.webp?v=c09384471f 320w" sizes="104px"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="320" height="240" loading="lazy" decoding="async"></picture><!--/gsmm:add-->
           <p class="kicker" style="margin-bottom:6px;">The Meaning of Golden Seam</p>
-          <p>Named after <em>kintsugi</em> &mdash; the Japanese art of mending broken pottery with powdered gold so the seam becomes the most luminous part of the vessel. <strong>You are not broken; you are being mended more beautifully.</strong></p>
-          <p><a href="about.html#why-golden-seam">Read our story &rarr;</a></p>
+          <p><a href="/the-meaning-of-golden-seam.html">Read the story behind our name &rarr;</a></p>
         </div>
         <div class="dual-showcase" aria-label="Two paths at Golden Seam">
           <div class="pillar-card">
@@ -715,7 +766,7 @@
             <div class="gsmm-illustrated gsmm-illustrated-column" data-gsmm-newclass="1"><!--gsmm:add--><picture class="gsmm-only gsmm-spot" aria-hidden="true"><source media="(max-width: 640px)" type="image/webp" data-gsmm-srcset="/images/mobile/wb-coming-home-to-your-body-160.webp?v=ff35fa4131 160w, /images/mobile/wb-coming-home-to-your-body-320.webp?v=7264cc292c 320w" sizes="104px"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="320" height="320" loading="lazy" decoding="async"></picture><!--/gsmm:add-->
               <p class="kicker">Spiritual Fiction &middot; 18+</p>
               <h3><em>The House</em> &mdash; Ten Standalone Novels</h3>
-              <p>First-person literary novels exploring emotional healing, awakening desire, and hard-won spiritual freedom. Written under pen names with human editorial direction and AI assistance. Read free opening chapters of every book with no sign-up.</p>
+              <p>First-person literary novels exploring emotional healing, coming alive again, and hard-won spiritual freedom. Written under pen names with human editorial direction and AI assistance. Read free opening chapters of every book with no sign-up.</p>
             </div>
             <div class="pillar-links">
               <a class="cta look" href="samples.html">Read Free Samples</a>
@@ -921,7 +972,7 @@
             <p>For women whose sorrow and spirituality have become tangled: permission to be honest about doubt, anger, and lament, and gentle ways to live with both.</p>
           </article>
           <article class="journal-card">
-            <h3><a href="healing/starting-over-at-30.html">Starting Over as a Woman: A Gentle Guide to Beginning Again</a></h3>
+            <h3><a href="healing/starting-over-as-a-woman.html">Starting Over as a Woman: A Gentle Guide to Beginning Again</a></h3>
             <p>For women beginning again: letting go of timelines, grieving what ended, taking practical steps, and rediscovering what feels like you.</p>
           </article>
           <article class="journal-card">
@@ -944,7 +995,7 @@
             <p>Why women seek spiritual literary fiction — plus 4 standalone novels from <em>The House</em>.</p>
           </article>
           <article class="journal-card gsmm-illustrated"><!--gsmm:add--><picture class="gsmm-only gsmm-spot" aria-hidden="true"><source media="(max-width: 640px)" type="image/webp" data-gsmm-srcset="/images/mobile/wb-starting-over-160.webp?v=415fadcc6f 160w, /images/mobile/wb-starting-over-320.webp?v=71013347bb 320w" sizes="104px"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="320" height="320" loading="lazy" decoding="async"></picture><!--/gsmm:add-->
-            <h3><a href="journal/novels-about-midlife-reinvention-desire-starting-over.html">Novels About Personal Reinvention and Starting Over: Reading for Women</a></h3>
+            <h3><a href="journal/novels-about-personal-reinvention-and-starting-over.html">Novels About Personal Reinvention and Starting Over: Reading for Women</a></h3>
             <p>Five honest first-person novels about women starting over, with free online opening chapters.</p>
           </article>
           <article class="journal-card gsmm-illustrated"><!--gsmm:add--><picture class="gsmm-only gsmm-spot" aria-hidden="true"><source media="(max-width: 640px)" type="image/webp" data-gsmm-srcset="/images/mobile/wb-through-grief-160.webp?v=ef076bb1a8 160w, /images/mobile/wb-through-grief-320.webp?v=5d23d82236 320w" sizes="104px"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="320" height="320" loading="lazy" decoding="async"></picture><!--/gsmm:add-->
@@ -952,7 +1003,7 @@
             <p>First-person novels where sorrow, spirituality, and emotional healing share the same room.</p>
           </article>
           <article class="journal-card gsmm-illustrated"><!--gsmm:add--><picture class="gsmm-only gsmm-spot" aria-hidden="true"><source media="(max-width: 640px)" type="image/webp" data-gsmm-srcset="/images/mobile/wb-worthy-160.webp?v=4c55333ce8 160w, /images/mobile/wb-worthy-320.webp?v=6f3087df5c 320w" sizes="104px"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="320" height="320" loading="lazy" decoding="async"></picture><!--/gsmm:add-->
-            <h3><a href="journal/books-like-eat-pray-love-for-women-over-50.html">Books Like Eat Pray Love: 10 Journeys of Faith, Longing, and Coming Home</a></h3>
+            <h3><a href="journal/books-like-eat-pray-love-for-women.html">Books Like Eat Pray Love: 10 Journeys of Faith, Longing, and Coming Home</a></h3>
             <p>Loved Eat Pray Love? 10 books like it for women: spiritual journeys, personal awakenings, and first-person novels of coming home to yourself.</p>
           </article>
           <article class="journal-card gsmm-illustrated"><!--gsmm:add--><picture class="gsmm-only gsmm-spot" aria-hidden="true"><source media="(max-width: 640px)" type="image/webp" data-gsmm-srcset="/images/mobile/wb-coming-home-to-your-body-160.webp?v=ff35fa4131 160w, /images/mobile/wb-coming-home-to-your-body-320.webp?v=7264cc292c 320w" sizes="104px"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="320" height="320" loading="lazy" decoding="async"></picture><!--/gsmm:add-->
@@ -964,7 +1015,7 @@
             <p>Books about women starting over: 11 novels and memoirs of reinvention, second chances, and personal awakening, with memorable heroines you will root for.</p>
           </article>
           <article class="journal-card gsmm-illustrated"><!--gsmm:add--><picture class="gsmm-only gsmm-spot" aria-hidden="true"><source media="(max-width: 640px)" type="image/webp" data-gsmm-srcset="/images/mobile/spot-zen-stones-160.webp?v=a81e254a8a 160w, /images/mobile/spot-zen-stones-320.webp?v=733f99eede 320w" sizes="104px"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="320" height="240" loading="lazy" decoding="async"></picture><!--/gsmm:add-->
-            <h3><a href="journal/book-club-books-for-women-over-40.html">Book Club Books for Women: 10 Thoughtful Picks and Questions to Discuss</a></h3>
+            <h3><a href="journal/book-club-books-for-women.html">Book Club Books for Women: 10 Thoughtful Picks and Questions to Discuss</a></h3>
             <p>Book club books for women: 10 thoughtful picks about personal change, family, faith, and starting over, plus discussion questions for The House.</p>
           </article>
         </div>
@@ -980,10 +1031,9 @@
       
       <div class="gold-seam-divider" aria-hidden="true"></div>
       <section class="section wrap gsmm-illustrated" id="imprint"><!--gsmm:add--><picture class="gsmm-only gsmm-spot" aria-hidden="true"><source media="(max-width: 640px)" type="image/webp" data-gsmm-srcset="/images/mobile/site-retreats-160.webp?v=d4917a41fd 160w, /images/mobile/site-retreats-320.webp?v=99702f9567 320w" sizes="104px"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="320" height="180" loading="lazy" decoding="async"></picture><!--/gsmm:add-->
-        <p class="kicker">Upcoming Rooms · Golden Seam</p>
-        <h2>Future series in preparation</h2>
-        <p class="sub">While <em>The House</em> (Books 01–10) is published and orderable today, fourteen additional spiritual series are in development under the Golden Seam imprint. Join the newsletter below to be notified when the next room opens.</p>
-        <div class="series-list"><div class="is-upcoming"><strong>The Road <span class="badge-soon">Coming Soon</span></strong><span>Flight, and the slow invention of a self no one is grading.</span></div><div class="is-upcoming"><strong>The City <span class="badge-soon">Coming Soon</span></strong><span>Anonymity, and the encounters it makes possible.</span></div><div class="is-upcoming"><strong>The Return <span class="badge-soon">Coming Soon</span></strong><span>Going back, and what the past still thinks it owns.</span></div><div class="is-upcoming"><strong>The Stranger <span class="badge-soon">Coming Soon</span></strong><span>Chance, and what a woman does with an unplanned nearness.</span></div><div class="is-upcoming"><strong>The Neighbor <span class="badge-soon">Coming Soon</span></strong><span>Slow nearness. A path. A fence. Time.</span></div><div class="is-upcoming"><strong>The Boss <span class="badge-soon">Coming Soon</span></strong><span>Power, named out loud, and set down on purpose.</span></div><div class="is-upcoming"><strong>The Ex <span class="badge-soon">Coming Soon</span></strong><span>Unfinished business, and the sentences that still know the way.</span></div><div class="is-upcoming"><strong>The Healer <span class="badge-soon">Coming Soon</span></strong><span>Trust, after the body has learned to brace.</span></div><div class="is-upcoming"><strong>The Season <span class="badge-soon">Coming Soon</span></strong><span>A temporary romance that tells the truth about time.</span></div><div class="is-upcoming"><strong>The Letter <span class="badge-soon">Coming Soon</span></strong><span>Distance, paper, and the courage to eventually cross it.</span></div><div class="is-upcoming"><strong>The Mirror <span class="badge-soon">Coming Soon</span></strong><span>Self-recognition, with no one left to perform for.</span></div><div class="is-upcoming"><strong>The Debt <span class="badge-soon">Coming Soon</span></strong><span>Obligation, and the evening she stops paying in herself.</span></div><div class="is-upcoming"><strong>The Storm <span class="badge-soon">Coming Soon</span></strong><span>Crisis, and who remains when the lights go out.</span></div><div class="is-upcoming"><strong>The Quiet End <span class="badge-soon">Coming Soon</span></strong><span>Closure without theater. An ending that leaves her intact.</span></div></div>
+        <p class="kicker">Upcoming Rooms &middot; Golden Seam</p>
+        <p class="sub gs-more-rooms">More rooms are on the way. <a href="#letter">Join the newsletter</a> to hear when the next one opens.</p>
+      
       </section>
         
       <div class="gold-seam-divider" aria-hidden="true"></div>
@@ -1010,9 +1060,9 @@
       <button class="cta" type="submit">Join</button>
       <p class="note" id="letter-note">Rare letters. No noise.</p>
     </form>
-    <p class="foot-kintsugi">Inspired by <em>kintsugi</em> &mdash; the Japanese art of mending broken pottery with gold. You are not broken; you are being mended more beautifully.</p>
+    <p class="foot-kintsugi"><a href="/the-meaning-of-golden-seam.html">The story behind our name</a></p>
     <div class="foot-row">
-      <p>&copy; 2026 Golden Seam · Published by Golden Seam · A Spiritual Journey · Paperbacks shipped to your door · eBooks by email · 18+</p>
+      <p>&copy; 2027 Golden Seam · Published by Golden Seam · A Spiritual Journey · Paperbacks shipped to your door · eBooks by email · 18+</p>
       <nav>
         <a href="journal.html">Journal</a>
         <a href="healing/">Healing &amp; Growth</a>

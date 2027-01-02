@@ -1,0 +1,39 @@
+/* Golden Seam SEO staging, January 2027: retreat CTA "You can begin at home, too" */
+.gs-home-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
+  margin: 36px 0 28px;
+  padding: 24px 28px;
+  background: #fbf8f1;
+  border: 1px solid rgba(176, 141, 62, .35);
+  border-radius: 18px 4px 18px 4px;
+}
+.gs-home-cta-art { margin: 0; }
+.gs-home-cta-art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.gs-home-cta-kicker {
+  margin: 0 0 6px;
+  font-family: var(--sans, Jost, sans-serif);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #7d6236;
+}
+.gs-home-cta h2 {
+  margin: 0 0 10px;
+  font-family: var(--serif, "Cormorant Garamond", Georgia, serif);
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.1;
+}
+.gs-home-cta-copy p { margin: 0 0 10px; line-height: 1.6; }
+.gs-home-cta-actions { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: 14px; }
+.gs-home-cta-link { color: #7d6236; border-bottom: 1px solid rgba(201, 168, 106, .55); }
+.gs-home-cta-price { margin: 12px 0 0 !important; font-family: var(--sans, Jost, sans-serif); font-size: 13px; color: #6b6459; }
+@media (max-width: 640px) {
+  .gs-home-cta { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 20px 18px; text-align: center; }
+  .gs-home-cta-art img { max-width: 220px; margin: 0 auto; }
+  .gs-home-cta-actions { justify-content: center; }
+  .gs-home-cta h2 { font-size: 28px; }
+}
